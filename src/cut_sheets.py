@@ -29,6 +29,9 @@ SHEETS = {
  13: ("toes photo", [2]),                          # five toes only; a photo print, not a camera
 }
 ALIAS = {'home': 'house', 'biceps': 'arm'}
+# PATCH: small touch-ups of the finished 256 px picture: key -> (from (x, y), to (x, y), radius). A round patch is copied over a spoiled spot.
+# shoes: the right shoe's right eye was drawn as a half-closed wink; the open eye next to it is copied over it.
+PATCH = {'shoes': ((188, 133), (218, 132), 12)}
 HOLES = {'ladder'}
 OUT, SCALE, PAD = 256, 4, 14
 prev = os.path.join(here, 'art', 'preview'); os.makedirs(prev, exist_ok=True)
@@ -123,6 +126,16 @@ def make_picture(rgba, comp, lab, key, merge):
     return Image.fromarray(canvas, 'RGBA').resize((OUT, OUT), Image.LANCZOS)
 
 
+def patch(pic, src, dst, r):
+    pic = pic.copy(); yy, xx = np.mgrid[-r - 2:r + 3, -r - 2:r + 3]
+    mask = np.clip((r + 1 - np.hypot(xx, yy))/2, 0, 1)                      # soft edge
+    a = np.asarray(pic).astype(np.float32)
+    s = a[src[1] - r - 2:src[1] + r + 3, src[0] - r - 2:src[0] + r + 3]
+    d = a[dst[1] - r - 2:dst[1] + r + 3, dst[0] - r - 2:dst[0] + r + 3]
+    d[:] = s*mask[..., None] + d*(1 - mask[..., None])
+    return Image.fromarray(a.astype(np.uint8), 'RGBA')
+
+
 out, preview = {}, []
 for n, (names, layout) in SHEETS.items():
     path = os.path.join(here, 'art', f'sheet_{n}.png')
@@ -134,6 +147,7 @@ for n, (names, layout) in SHEETS.items():
     for key, comp in zip(keys, order(comps, layout)):
         if key == '-': continue
         pic = make_picture(rgba, comp, lab, key, merge)
+        if key in PATCH: pic = patch(pic, *PATCH[key])
         buf = io.BytesIO(); pic.save(buf, 'WEBP', quality=84, method=6)
         out[key] = 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
         preview.append((key, pic))
