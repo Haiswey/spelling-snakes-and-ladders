@@ -471,6 +471,7 @@ function renderQuiz(){
     const pool = [...Q.target], extra = "aeioulnrstmdbpgh".split("").filter(c => !pool.includes(c));
     for(let i=0;i<3 && extra.length;i++) pool.push(extra.splice(Math.floor(Math.random()*extra.length),1)[0]);
     for(let i=pool.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [pool[i],pool[j]] = [pool[j],pool[i]]; }
+    $("bank").style.setProperty("--n", pool.length <= 9 ? pool.length : Math.ceil(pool.length/2));   // tiles per row: one row, or two even rows (never one lonely tile)
     Q.tiles = pool.map(c => ({c, used:false, btn:null}));
     const first = Q.tiles.find(t => t.c===Q.target[0]); if(first) first.used = true;
     Q.tiles.forEach(t => {
