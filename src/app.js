@@ -649,11 +649,46 @@ async function finish(){
   show("end"); S.busy = false;
 }
 $("againBtn").onclick = () => { Voice.stop(); show("start"); };
+/* "Copy result for teacher": a picture of the result card (drawn on a canvas, no screenshot library) plus a one-line caption */
+function loadImg(src){ return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
+function wrapLines(c, text, maxW){ const out = []; let line = ""; for(const w of text.split(" ")){ const t = line ? line+" "+w : w; if(c.measureText(t).width > maxW && line){ out.push(line); line = w; } else line = t; } if(line) out.push(line); return out; }
+async function resultCard(){
+  const d = new Date().toLocaleDateString("en-GB"), acc = S.asked ? Math.round(100*S.right/S.asked) : 100, n = acc>=90 ? 3 : acc>=60 ? 2 : 1;
+  const W = 900, pad = 56, ui = getComputedStyle(document.body).fontFamily, write = getComputedStyle(document.documentElement).getPropertyValue("--write") || ui;
+  const miss = S.missed.length ? S.missed.join(",  ") : "none - well done!";
+  const meas = document.createElement("canvas").getContext("2d"); meas.font = `700 44px ${write}`;
+  const missLines = wrapLines(meas, miss, W - pad*2 - 40);
+  const H = 640 + missLines.length*58;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
+  const g = c.createLinearGradient(0,0,0,H); g.addColorStop(0,"#bfe6ff"); g.addColorStop(1,"#e9f7ff"); c.fillStyle = g; c.fillRect(0,0,W,H);
+  const card = (x,y,w,h,col) => { c.fillStyle = col; c.beginPath(); c.roundRect(x,y,w,h,28); c.fill(); };
+  card(24,24,W-48,H-48,"#fff");
+  c.textAlign = "center"; c.fillStyle = "#2f6bff"; c.font = `700 30px ${ui}`; c.fillText("SPELLING  SNAKES & LADDERS", W/2, 84);
+  const [tro, star, dim] = await Promise.all([loadImg(IMG.trophy), loadImg(IMG.star), loadImg(IMG.star)]);
+  if(tro) c.drawImage(tro, W/2-60, 104, 120, 120);
+  c.fillStyle = "#1f2a5c"; c.font = `700 54px ${ui}`; c.fillText(S.name || "Pupil", W/2, 292);
+  c.fillStyle = "#6a7599"; c.font = `500 26px ${ui}`; c.fillText(`${d}  -  ${S.helper ? "with help" : "by myself"}${S.opp ? "  -  vs "+S.opp.name : ""}`, W/2, 332);
+  for(let k=0;k<3;k++){ if(star){ c.globalAlpha = k < n ? 1 : .25; c.drawImage(star, W/2 - 105 + k*72, 352, 66, 66); c.globalAlpha = 1; } }
+  card(pad, 440, W-pad*2, 96, "#f1f6ff");
+  c.fillStyle = "#1f2a5c"; c.font = `700 40px ${ui}`; c.fillText(`${S.right} / ${S.asked} words right   -   ${S.stars} stars`, W/2, 502);
+  c.fillStyle = "#6a7599"; c.font = `700 26px ${ui}`; c.fillText("WORDS TO PRACTISE", W/2, 580);
+  c.fillStyle = "#e2693c"; c.font = `700 44px ${write}`; missLines.forEach((l,i) => c.fillText(l, W/2, 640 + i*58));
+  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  return blob;
+}
 $("copyBtn").onclick = async () => {
   const d = new Date().toLocaleDateString("en-GB");
-  const txt = `Spelling Snakes & Ladders - ${S.name} (${d})\nMode: ${S.helper?"with help":"by myself"}\nScore: ${S.right}/${S.asked} words, ${S.stars} stars\nWords to practise: ${S.missed.length ? S.missed.join(", ") : "none"}`;
-  try{ await navigator.clipboard.writeText(txt); $("copyNote").textContent = "Copied! Paste it to your teacher."; }
-  catch(e){ $("copyNote").textContent = txt; }
+  const cap = `${S.name} - Spelling Snakes & Ladders (${d}): ${S.right}/${S.asked} words right, ${S.stars} stars. ${S.missed.length ? "Practise: "+S.missed.join(", ")+"." : "No words to practise!"}`;
+  const note = $("copyNote"); note.textContent = "Making the picture…";
+  let blob = null; try{ blob = await resultCard(); }catch(e){}
+  try{
+    if(blob && window.ClipboardItem){ await navigator.clipboard.write([new ClipboardItem({ "image/png": blob, "text/plain": new Blob([cap], {type:"text/plain"}) })]); note.textContent = "Copied the picture and caption! Paste them to your teacher."; return; }
+    throw 0;
+  }catch(e){
+    if(blob){ const a = el("a"); a.href = URL.createObjectURL(blob); a.download = "result-"+(S.name||"pupil")+".png"; document.body.appendChild(a); a.click(); a.remove(); }
+    try{ await navigator.clipboard.writeText(cap); note.textContent = "Saved the picture and copied the caption. Send both to your teacher."; }
+    catch(e2){ note.textContent = "Picture saved. Caption: "+cap; }
+  }
 };
 
 /* ==========================================================================
