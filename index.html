@@ -514,6 +514,15 @@ body{overflow-wrap:normal;word-break:normal;hyphens:none}
   #study .gtile small{align-self:start}
 }
 
+/* flashcards: Back and Next are round arrow buttons at the left and right of the card, so nothing sits below it and the page never scrolls */
+.deck{max-width:880px}
+.fstage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(8px,2vw,22px)}
+.arrowbtn{width:clamp(48px,7vw,72px);height:clamp(48px,7vw,72px);padding:0;border-radius:50%;display:grid;place-items:center}
+.arrowbtn .ico{width:46%;height:46%}
+.arrowbtn.go{background:var(--play);box-shadow:0 6px 0 var(--play-d),0 12px 20px rgba(31,42,92,.18);animation:pulseBtn 1.8s ease-in-out infinite}
+.fnav{display:none}
+
+
 </style>
 </head>
 <body>
@@ -647,19 +656,20 @@ body{overflow-wrap:normal;word-break:normal;hyphens:none}
   <div class="groups" id="studyGroups"></div>
   <div class="deck" id="studyDeck" hidden>
     <div class="deckbar"><span id="deckCount">1 of 1</span><div class="meter"><i id="deckFill"></i></div></div>
-    <div class="fcard" id="fcard">
-      <div class="fpic" id="fpic"></div>
-      <div class="fword" id="fword"></div>
-      <div class="fsent" id="fsent"></div>
-      <div class="ftools">
-        <button class="pill solid" id="hearCard"><img class="ico" data-i="speaker" alt=""> Hear it</button>
-        <button class="pill" id="spellCard"><img class="ico" data-i="pencil" alt=""> Spell it</button>
-        <button class="pill" id="sentCard"><img class="ico" data-i="talk" alt=""> Sentence</button>
+    <div class="fstage">
+      <button class="btn light arrowbtn" id="prevCard" aria-label="Back"><img class="ico" data-i="prev" alt=""></button>
+      <div class="fcard" id="fcard">
+        <div class="fpic" id="fpic"></div>
+        <div class="fword" id="fword"></div>
+        <div class="fsent" id="fsent"></div>
+        <div class="ftools">
+          <button class="pill solid" id="hearCard"><img class="ico" data-i="speaker" alt=""> Hear it</button>
+          <button class="pill" id="spellCard"><img class="ico" data-i="pencil" alt=""> Spell it</button>
+          <button class="pill" id="sentCard"><img class="ico" data-i="talk" alt=""> Sentence</button>
+        </div>
       </div>
-    </div>
-    <div class="fnav">
-      <button class="btn small light" id="prevCard"><img class="ico" data-i="prev" alt=""> Back</button>
-      <button class="btn small" id="nextCard">Next</button>
+
+      <button class="btn arrowbtn" id="nextCard" aria-label="Next"></button>
     </div>
   </div>
 </section>
@@ -1595,8 +1605,10 @@ function showCard(dir){
   $("deckCount").textContent = `${di+1} of ${deck.length}`;
   $("deckFill").style.width = ((di+1)/deck.length*100)+"%";
   $("prevCard").disabled = di===0;
-  $("nextCard").innerHTML = di===deck.length-1 ? ico("rocket")+" Ready to play!" : "Next "+ico("next");
-  $("nextCard").classList.toggle("go", di===deck.length-1);
+  const last = di===deck.length-1;
+  $("nextCard").innerHTML = ico(last ? "rocket" : "next"); $("nextCard").setAttribute("aria-label", last ? "Ready to play!" : "Next");
+  $("nextCard").classList.toggle("go", last);
+  if(last) $("deckCount").textContent = `${di+1} of ${deck.length} - tap the rocket to play!`;
   setTimeout(() => { if(deck[di]===w) Voice.say("w_"+slug(w.w)); }, 300);
 }
 function stepCard(d){

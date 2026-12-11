@@ -503,3 +503,12 @@ body{overflow-wrap:normal;word-break:normal;hyphens:none}
   #study .gtile b{text-align:left;font-size:clamp(12px,2vh,14.5px);line-height:1.1;align-self:end;white-space:normal;min-width:0}
   #study .gtile small{align-self:start}
 }
+
+/* flashcards: Back and Next are round arrow buttons at the left and right of the card, so nothing sits below it and the page never scrolls */
+.deck{max-width:880px}
+.fstage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(8px,2vw,22px)}
+.arrowbtn{width:clamp(48px,7vw,72px);height:clamp(48px,7vw,72px);padding:0;border-radius:50%;display:grid;place-items:center}
+.arrowbtn .ico{width:46%;height:46%}
+.arrowbtn.go{background:var(--play);box-shadow:0 6px 0 var(--play-d),0 12px 20px rgba(31,42,92,.18);animation:pulseBtn 1.8s ease-in-out infinite}
+.fnav{display:none}
+

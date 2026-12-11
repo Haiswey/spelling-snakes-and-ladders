@@ -730,8 +730,10 @@ function showCard(dir){
   $("deckCount").textContent = `${di+1} of ${deck.length}`;
   $("deckFill").style.width = ((di+1)/deck.length*100)+"%";
   $("prevCard").disabled = di===0;
-  $("nextCard").innerHTML = di===deck.length-1 ? ico("rocket")+" Ready to play!" : "Next "+ico("next");
-  $("nextCard").classList.toggle("go", di===deck.length-1);
+  const last = di===deck.length-1;
+  $("nextCard").innerHTML = ico(last ? "rocket" : "next"); $("nextCard").setAttribute("aria-label", last ? "Ready to play!" : "Next");
+  $("nextCard").classList.toggle("go", last);
+  if(last) $("deckCount").textContent = `${di+1} of ${deck.length} - tap the rocket to play!`;
   setTimeout(() => { if(deck[di]===w) Voice.say("w_"+slug(w.w)); }, 300);
 }
 function stepCard(d){

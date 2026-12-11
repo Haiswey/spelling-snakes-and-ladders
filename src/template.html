@@ -140,19 +140,20 @@
   <div class="groups" id="studyGroups"></div>
   <div class="deck" id="studyDeck" hidden>
     <div class="deckbar"><span id="deckCount">1 of 1</span><div class="meter"><i id="deckFill"></i></div></div>
-    <div class="fcard" id="fcard">
-      <div class="fpic" id="fpic"></div>
-      <div class="fword" id="fword"></div>
-      <div class="fsent" id="fsent"></div>
-      <div class="ftools">
-        <button class="pill solid" id="hearCard"><img class="ico" data-i="speaker" alt=""> Hear it</button>
-        <button class="pill" id="spellCard"><img class="ico" data-i="pencil" alt=""> Spell it</button>
-        <button class="pill" id="sentCard"><img class="ico" data-i="talk" alt=""> Sentence</button>
+    <div class="fstage">
+      <button class="btn light arrowbtn" id="prevCard" aria-label="Back"><img class="ico" data-i="prev" alt=""></button>
+      <div class="fcard" id="fcard">
+        <div class="fpic" id="fpic"></div>
+        <div class="fword" id="fword"></div>
+        <div class="fsent" id="fsent"></div>
+        <div class="ftools">
+          <button class="pill solid" id="hearCard"><img class="ico" data-i="speaker" alt=""> Hear it</button>
+          <button class="pill" id="spellCard"><img class="ico" data-i="pencil" alt=""> Spell it</button>
+          <button class="pill" id="sentCard"><img class="ico" data-i="talk" alt=""> Sentence</button>
+        </div>
       </div>
-    </div>
-    <div class="fnav">
-      <button class="btn small light" id="prevCard"><img class="ico" data-i="prev" alt=""> Back</button>
-      <button class="btn small" id="nextCard">Next</button>
+
+      <button class="btn arrowbtn" id="nextCard" aria-label="Next"></button>
     </div>
   </div>
 </section>
