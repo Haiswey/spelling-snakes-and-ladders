@@ -495,8 +495,9 @@ body{overflow-wrap:normal;word-break:normal;hyphens:none}
 
 /* study menu: all 14 groups in one screen, no scrolling (columns and rows chosen by width; picture size follows the row height) */
 #study .groups{--cols:3;--rows:5;max-width:1100px;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);gap:clamp(8px,1.6vh,14px);height:calc(100dvh - 136px);min-height:0}
-#study .gtile{padding:calc(var(--gp,10px)) 6px 0;gap:0;grid-template-rows:auto 1fr 1fr;align-content:stretch;min-height:0;min-width:0}   /* picture on top; the name and word count are centred in the space below it */
-#study .gtile b{align-self:end;padding-bottom:1px}
+#study .gtile{padding:6px;gap:0;grid-template-rows:auto auto auto;align-content:center;min-height:0;min-width:0}   /* picture, a small gap, then the name and count: the group sits in the middle of the tile */
+#study .gtile .gpic{margin-bottom:6px}
+#study .gtile b{align-self:end}
 #study .gtile small{align-self:start}
 #study .gtile .gpic{--s:min(84px,calc((100dvh - 136px)/var(--rows)*.52),calc(100vw/var(--cols)*.5));width:var(--s);height:var(--s)}
 #study .gtile b{font-size:clamp(13px,2.4vh,18px);line-height:1.15;text-align:center;white-space:normal;min-width:0}
@@ -508,7 +509,7 @@ body{overflow-wrap:normal;word-break:normal;hyphens:none}
 @media (max-width:559px){
   #study .groups{--cols:2;--rows:7}
   #study .gtile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:center;align-items:center;justify-items:start;column-gap:7px;row-gap:0;padding:4px 8px;text-align:left}
-  #study .gtile .gpic{--s:min(46px,calc((100dvh - 136px)/7*.7));grid-row:1 / span 2}
+  #study .gtile .gpic{--s:min(46px,calc((100dvh - 136px)/7*.7));grid-row:1 / span 2;margin-bottom:0}
   #study .gtile b{text-align:left;font-size:clamp(12px,2vh,14.5px);line-height:1.1;align-self:end;white-space:normal;min-width:0}
   #study .gtile small{align-self:start}
 }
