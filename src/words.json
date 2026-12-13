@@ -16,7 +16,7 @@
  {
   "w": "rat",
   "p": "@rat",
-  "s": "The ___ is under the bag.",
+  "s": "The ___ has a long tail.",
   "t": 1,
   "g": "animals"
  },
@@ -114,14 +114,14 @@
  {
   "w": "leg",
   "p": "@leg",
-  "s": "I kick the ball with my ___.",
+  "s": "I have a shoe on my ___.",
   "t": 1,
   "g": "body"
  },
  {
   "w": "arm",
   "p": "@arm",
-  "s": "I wave my ___.",
+  "s": "I have a strong ___.",
   "t": 1,
   "g": "body"
  },
@@ -135,14 +135,14 @@
  {
   "w": "foot",
   "p": "@foot",
-  "s": "I have one ___ in my shoe.",
+  "s": "My ___ has five toes.",
   "t": 1,
   "g": "body"
  },
  {
   "w": "toes",
   "p": "@toes",
-  "s": "I have ten ___ on my feet.",
+  "s": "I have five ___ on one foot.",
   "t": 1,
   "g": "body"
  },
@@ -443,21 +443,21 @@
  {
   "w": "banana",
   "p": "@banana",
-  "s": "The monkey eats a ___.",
+  "s": "I peel a yellow ___.",
   "t": 2,
   "g": "food"
  },
  {
   "w": "cheese",
   "p": "@cheese",
-  "s": "The mouse likes ___.",
+  "s": "The ___ has holes.",
   "t": 2,
   "g": "food"
  },
  {
   "w": "carrot",
   "p": "@carrot",
-  "s": "A rabbit eats a ___.",
+  "s": "I eat an orange ___.",
   "t": 2,
   "g": "food"
  },
@@ -506,7 +506,7 @@
  {
   "w": "head",
   "p": "@head",
-  "s": "I wear a hat on my ___.",
+  "s": "I nod my ___.",
   "t": 2,
   "g": "body"
  },
@@ -534,7 +534,7 @@
  {
   "w": "photo",
   "p": "@photo",
-  "s": "I take a ___ of my family.",
+  "s": "This ___ shows a sunny day.",
   "t": 2,
   "g": "beach"
  },
@@ -548,7 +548,7 @@
  {
   "w": "friend",
   "p": "@friend",
-  "s": "My ___ sits next to me.",
+  "s": "My ___ holds my hand.",
   "t": 2,
   "g": "people"
  },
@@ -723,7 +723,7 @@
  {
   "w": "monster",
   "p": "@monster",
-  "s": "The ___ is ugly.",
+  "s": "The ___ is purple.",
   "t": 3,
   "g": "toys"
  },

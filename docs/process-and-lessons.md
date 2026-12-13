@@ -171,3 +171,7 @@ The installed `interactive-lesson` skill was updated in place with the lessons f
 - "All units" asks the 128 single words. One unit asks that unit's words and its phrases (Unit 10 has one single word and Unit 4 seven, so phrases are needed).
 - Phrases in the quiz: spaces and hyphens are pre-filled; the slots are laid out in whole words on at most two lines (split at spaces and after hyphens), so no word is torn. Slots carry `data-i` (position in the phrase) and `data-l` (a real letter) so checks and the spell-out highlight stay aligned.
 - Pitfall: the word-list buttons and unit chips both use `.setbtn`; the list handler must select `.setbtn[data-set]` or it clears the chips' selected state.
+
+## 16. Picture must match sentence (round 9, teacher feedback)
+
+Rule: a sentence describes only what its picture shows (same people, animals, objects, colours, place, count). Found after publishing: tiger/boy, kitten/boy, pass the book/ball, canteen/food stall, blue/yellow T-shirt, ten/five fingers, plus about 20 sentences naming an animal or object the picture does not show. Fixed by rewording and regenerating the `d_` clips. Check: `py src/check_pairs.py` writes `src/art/preview/pairs_<set>_<n>.jpg`; open every sheet before publishing. The "canteen" picture is still a food stall; regenerate it with a school canteen (tables, tray) when Canva allows.

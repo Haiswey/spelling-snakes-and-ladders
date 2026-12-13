@@ -206,7 +206,7 @@
 {
 "w": "sit down",
 "p": "@sitdown",
-"s": "Please ___ on your chair.",
+"s": "Please ___ on the floor.",
 "t": 3,
 "g": "u2",
 "ph": true
@@ -214,7 +214,7 @@
 {
 "w": "pass me",
 "p": "@passme",
-"s": "Please ___ the book.",
+"s": "Please ___ the ball.",
 "t": 2,
 "g": "u2",
 "ph": true
@@ -582,14 +582,14 @@
 {
 "w": "canteen",
 "p": "@canteen",
-"s": "We eat lunch in the ___.",
+"s": "I buy a snack at the ___.",
 "t": 2,
 "g": "u6"
 },
 {
 "w": "cheese",
 "p": "@cheese",
-"s": "The mouse likes ___.",
+"s": "The ___ has holes.",
 "t": 2,
 "g": "u6"
 },
@@ -645,7 +645,7 @@
 {
 "w": "bananas",
 "p": "@bananas",
-"s": "Monkeys like ___.",
+"s": "I eat yellow ___.",
 "t": 2,
 "g": "u6"
 },
@@ -680,7 +680,7 @@
 {
 "w": "carrots",
 "p": "@carrots",
-"s": "Rabbits like ___.",
+"s": "I eat orange ___.",
 "t": 2,
 "g": "u6"
 },
@@ -715,7 +715,7 @@
 {
 "w": "head",
 "p": "@head",
-"s": "I wear a hat on my ___.",
+"s": "I nod my ___.",
 "t": 2,
 "g": "u7"
 },
@@ -729,14 +729,14 @@
 {
 "w": "fingers",
 "p": "@fingers",
-"s": "I have ten ___.",
+"s": "I have five ___ on one hand.",
 "t": 2,
 "g": "u7"
 },
 {
 "w": "leg",
 "p": "@leg",
-"s": "I kick the ball with my ___.",
+"s": "I have a shoe on my ___.",
 "t": 1,
 "g": "u7"
 },
@@ -750,7 +750,7 @@
 {
 "w": "arm",
 "p": "@arm",
-"s": "I wave my ___.",
+"s": "I have a strong ___.",
 "t": 1,
 "g": "u7"
 },
@@ -911,7 +911,7 @@
 {
 "w": "T-shirt",
 "p": "@tshirt",
-"s": "I wear a blue ___.",
+"s": "I wear a yellow ___.",
 "t": 2,
 "g": "u8",
 "ph": true
