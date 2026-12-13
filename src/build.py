@@ -11,13 +11,13 @@ def font(file, family, weight):
             f"src:url(data:font/woff2;base64,{b}) format('woff2')}}\n")
 
 css = rd('style.css').replace('/*FONTFACE*/', font('Azim-Medium.woff', 'Azim', '300 500') + font('Azim-Bold.woff', 'Azim', '600 800'))
-words = json.load(open(os.path.join(here, 'words.json'), encoding='utf8'))
+wordsets = {k: json.load(open(os.path.join(here, f), encoding='utf8')) for k, f in {'sm1': 'words.json', 'bm1': 'words_bm1.json'}.items() if os.path.exists(os.path.join(here, f))}
 audio_path = os.path.join(here, 'audio.json')
 audio = json.load(open(audio_path)) if os.path.exists(audio_path) else {}
 imgs = json.load(open(os.path.join(here, 'imgs.json')))
 
 js = (rd('app.js')
-      .replace('/*WORDS*/[]', json.dumps(words, separators=(',', ':'), ensure_ascii=False))
+      .replace('/*WORDSETS*/{}', json.dumps(wordsets, separators=(',', ':'), ensure_ascii=False))
       .replace('/*IMGS*/{}', json.dumps(imgs, separators=(',', ':')))
       .replace('/*AUDIO*/{}', json.dumps(audio, separators=(',', ':')))
       .replace('/*TRIM*/{}', json.dumps(json.load(open(os.path.join(here, 'trim.json'))), separators=(',', ':'))))
@@ -27,4 +27,4 @@ js = js.replace('/*DICE3D*/', rd('dice3d.js'))
 html = rd('template.html').replace('/*CSS*/', css).replace('/*THREE*/', three).replace('/*JS*/', js)
 out = os.path.join(here, '..', 'index.html')
 open(out, 'w', encoding='utf8').write(html)
-print(f'index.html  {len(html)/1048576:.1f} MB  ({len(words)} words, {len(imgs)} images, {len(audio)} audio clips)')
+print(f'index.html  {len(html)/1048576:.1f} MB  ({len(wordsets['sm1'])} words, {len(imgs)} images, {len(audio)} audio clips)')

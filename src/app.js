@@ -1,11 +1,12 @@
 "use strict";
 /* ==========================================================================
    Spelling Snakes & Ladders
-   Words: Super Minds 1 (Units 1-9) + high-frequency words  -> src/words.json
+   Words: Super Minds 1 (Units 1-9) + high-frequency words -> src/words.json; Year 1 Bright Minds 2027 (Units 1-10) -> src/words_bm1.json
    Pictures: Canva AI-generated kawaii sticker set (src/art -> src/imgs.json), embedded
    Voice:    Microsoft edge-tts en-GB-SoniaNeural MP3s, embedded
    ========================================================================== */
-const WORDS = /*WORDS*/[];
+const WORDSETS = /*WORDSETS*/{};     // sm1 = Super Minds 1, bm1 = Year 1 Bright Minds 2027
+let SETKEY = "sm1", ALLW = [], WORDS = [];   // ALLW = every card of the chosen list (words and phrases); WORDS = the single words asked in the game
 const IMG   = /*IMGS*/{};
 const AUDIO = /*AUDIO*/{};
 const TRIM  = /*TRIM*/{};
@@ -32,6 +33,7 @@ const MASCOTS = ["m_owl","a_unicorn","a_panda","a_tiger","a_monkey","a_fox","a_r
 const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // a word that starts a sentence ("___ is my pencil.", "Do you like cake? ___, I do.") needs a capital letter when it is filled in
+const hasPicture = w => !!w.p && (w.p[0] === "#" || !!IMG[w.p.slice(1)]);   // a word whose picture is missing simply shows none
 const fillSentence = (s, w) => s.replace(/___/g, (m, off) => { const before = s.slice(0, off); const starts = before === "" || /[.?!]\s+$/.test(before); return starts ? w[0].toUpperCase()+w.slice(1) : w; });
 const slug = w => w.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
 const ico = (k,c="ico") => `<img class="${c}" src="${IMG[k]}" alt="">`;
@@ -446,7 +448,7 @@ function renderQuiz(){
   $("qsq").textContent = "Square "+Q.sq;
   $("qmode").innerHTML = helper ? ico("help")+" With help" : ico("star")+" By myself";
   const pic = $("picture"); pic.innerHTML = "";
-  const hasPic = helper && word.p;
+  const hasPic = helper && hasPicture(word);
   pic.style.display = hasPic ? "grid" : "none";
   $("listenBtn").style.display = hasPic ? "none" : "grid";
   if(hasPic){
@@ -694,13 +696,27 @@ $("copyBtn").onclick = async () => {
 /* ==========================================================================
    STUDY: flashcards so pupils can learn the words before playing
    ========================================================================== */
-const GROUPS = [
+const SM1_GROUPS = [
   {id:"numbers",title:"Numbers",pic:"n5"}, {id:"colours",title:"Colours",pic:"picture"}, {id:"school",title:"School things",pic:"notebook"},
   {id:"toys",title:"Toys",pic:"kite"}, {id:"animals",title:"Animals",pic:"cat"}, {id:"food",title:"Food",pic:"pizza"},
   {id:"clothes",title:"Clothes",pic:"jacket"}, {id:"body",title:"My body",pic:"hand"}, {id:"home",title:"Home",pic:"house"},
   {id:"beach",title:"At the beach",pic:"beach"}, {id:"days",title:"Days of the week",pic:"calendar"}, {id:"people",title:"People",pic:"mum"},
   {id:"common",title:"Everyday words",pic:"star"}
 ];
+const BM1_GROUPS = [
+  {id:"u1",title:"Unit 1 Hello, Friends!",pic:"n5"}, {id:"u2",title:"Unit 2 My Happy Classroom",pic:"ruler"}, {id:"u3",title:"Unit 3 Playtime",pic:"robot"},
+  {id:"u4",title:"Unit 4 My Fun Day",pic:"music"}, {id:"u5",title:"Unit 5 Animals Everywhere",pic:"elephant"}, {id:"u6",title:"Unit 6 Yummy Food Time",pic:"pizza"},
+  {id:"u7",title:"Unit 7 My Body",pic:"hand"}, {id:"u8",title:"Unit 8 Dress Up Time",pic:"jacket"}, {id:"u9",title:"Unit 9 Stay Safe, Stay Happy",pic:"car"},
+  {id:"u10",title:"Unit 10 Love Our Beach",pic:"beach"}
+];
+const SETS = { sm1:{label:"Super Minds 1", groups:SM1_GROUPS}, bm1:{label:"Bright Minds Year 1", groups:BM1_GROUPS} };
+function useSet(k){
+  if(!WORDSETS[k]) k = "sm1";
+  SETKEY = k; ALLW = WORDSETS[k]; WORDS = ALLW.filter(w => !w.ph);
+  try{ localStorage.setItem("ssl-set", k); }catch(e){}
+  document.querySelectorAll(".setbtn").forEach(b => { const on = b.dataset.set === k; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+}
+document.querySelectorAll(".setbtn").forEach(b => b.onclick = () => { if(S.busy) return; sfx.tap(); useSet(b.dataset.set); });
 let deck = [], di = 0;
 
 function openStudy(){ buildGroups(); $("studyGroups").hidden = false; $("studyDeck").hidden = true; $("studyTitle").textContent = "Learn the words"; show("study"); }
@@ -710,9 +726,17 @@ function buildGroups(){
     const b = el("button","gtile"); b.innerHTML = `<span class="gpic">${ico(g.pic,"")}</span><b>${g.title}</b><small>${count} words</small>`;
     b.onclick = () => { sfx.tap(); onClick(); }; box.appendChild(b);
   };
-  GROUPS.forEach(g => { const ws = WORDS.filter(w => w.g===g.id); tile(g, ws.length, () => openDeck(g.title, ws)); });
-  tile({title:"All the words", pic:"trophy"}, WORDS.length, () => openDeck("All the words", WORDS));
+  SETS[SETKEY].groups.forEach(g => { const ws = ALLW.filter(w => w.g===g.id); tile(g, ws.length, () => openDeck(g.title, ws)); });
+  tile({title:"All the words", pic:"trophy"}, ALLW.length, () => openDeck("All the words", ALLW));
+  layoutGroups();
 }
+// columns and rows follow the number of tiles and the screen width, so every group fits one screen without scrolling
+function layoutGroups(){
+  const box = $("studyGroups"), n = box.children.length, w = innerWidth;
+  const cols = w >= 900 ? Math.ceil(n/2) : w >= 560 ? 5 : 2;
+  box.style.setProperty("--cols", cols); box.style.setProperty("--rows", Math.ceil(n/cols));
+}
+addEventListener("resize", () => { if($("studyGroups")) layoutGroups(); });
 function openDeck(title, words){
   deck = words.slice(); di = 0;
   $("studyGroups").hidden = true; $("studyDeck").hidden = false; $("studyTitle").textContent = title;
@@ -721,10 +745,14 @@ function openDeck(title, words){
 function showCard(dir){
   const w = deck[di], card = $("fcard");
   card.classList.remove("in-l","in-r"); void card.offsetWidth; if(dir) card.classList.add(dir>0 ? "in-r" : "in-l");
-  const pic = $("fpic"); pic.innerHTML = ""; pic.style.display = w.p ? "grid" : "none";      // words like "the" or "and" have no picture: no placeholder
+  const pic = $("fpic"); pic.innerHTML = ""; pic.style.display = hasPicture(w) ? "grid" : "none";      // words like "the" or "and" have no picture: no placeholder
   if(w.p && w.p[0]==="#"){ const s = el("div","sw"); s.style.background = w.p; pic.appendChild(s); }
-  else if(w.p){ const im = el("img"); im.alt = ""; im.src = IMG[w.p.slice(1)]; pic.appendChild(im); }
-  const fw = $("fword"); fw.innerHTML = ""; [...w.w].forEach(c => fw.appendChild(el("i","",c)));
+  else if(hasPicture(w)){ const im = el("img"); im.alt = ""; im.src = IMG[w.p.slice(1)]; pic.appendChild(im); }
+  const fw = $("fword"); fw.innerHTML = ""; fw.classList.toggle("phrase", /\s/.test(w.w));
+  w.w.split(/(\s+)/).forEach(part => {                       // each word is kept whole; a phrase may wrap between its words only
+    if(/^\s+$/.test(part)){ fw.appendChild(document.createTextNode(" ")); return; }
+    const sp = el("span","wd"); [...part].forEach(c => sp.appendChild(/[a-z]/i.test(c) ? el("i","",c) : document.createTextNode(c))); fw.appendChild(sp);
+  });
   { const i = w.s.indexOf("___"), f = fillSentence(w.s, w.w), n = w.w.length; $("fsent").innerHTML = f.slice(0,i) + "<b>" + f.slice(i,i+n) + "</b>" + f.slice(i+n); }
   fitWord();
   $("deckCount").textContent = `${di+1} of ${deck.length}`;
@@ -745,7 +773,7 @@ $("nextCard").onclick = () => stepCard(1);
 $("hearCard").onclick = () => { ac(); Voice.say("w_"+slug(deck[di].w)); };
 $("sentCard").onclick = () => { ac(); Voice.say("d_"+slug(deck[di].w)); };
 $("spellCard").onclick = () => {
-  ac(); const is = [...$("fword").children];
+  ac(); const is = [...$("fword").querySelectorAll("i")];
   Voice.spell(deck[di].w, i => is.forEach((x,k) => x.classList.toggle("say", k===i)));
 };
 $("studyBack").onclick = () => { Voice.stop(); if(!$("studyDeck").hidden){ $("studyDeck").hidden = true; $("studyGroups").hidden = false; $("studyTitle").textContent = "Learn the words"; } else show("start"); };
@@ -770,10 +798,10 @@ const OPTION_LABEL = {
 };
 function openCheck(){
   const root = $("checkList"); root.innerHTML = ""; const flagged = new Set();
-  const sentence = {}; WORDS.forEach(w => { sentence[slug(w.w)] = fillSentence(w.s, w.w); });
+  const sentence = {}; ALLW.forEach(w => { sentence[slug(w.w)] = fillSentence(w.s, w.w); });
   const groups = [
     ["Letter names (spelling out)", k => k.startsWith("l_"), k => k.slice(2).toUpperCase()],
-    ["Words", k => k.startsWith("w_"), k => WORDS.find(w => slug(w.w)===k.slice(2)).w],
+    ["Words", k => k.startsWith("w_"), k => (ALLW.find(w => slug(w.w)===k.slice(2)) || {w:k}).w],
     ["Word in a sentence", k => k.startsWith("d_"), k => sentence[k.slice(2)]],
     ["Dice, praise and game lines", k => /^(n_|p_|say_)/.test(k), k => k],
     ["Pronunciation options: tap Best on the one that sounds right", k => k.startsWith("x_"), k => OPTION_LABEL[k]],
@@ -799,7 +827,10 @@ window.addEventListener("hashchange", () => { if(location.hash === "#check") ope
 function fitWord(){
   const fw = $("fword"); if(!fw) return; fw.style.fontSize = "";
   let size = parseFloat(getComputedStyle(fw).fontSize), guard = 0;
-  while(fw.scrollWidth > fw.clientWidth + 1 && size > 24 && guard++ < 80){ size *= .94; fw.style.fontSize = size+"px"; }
+  const tooBig = () => fw.classList.contains("phrase")
+    ? ([...fw.querySelectorAll(".wd")].some(s => s.offsetWidth > fw.clientWidth + 1) || fw.offsetHeight > size*1.15*2.2)   // a phrase: no word torn, at most two lines
+    : fw.scrollWidth > fw.clientWidth + 1;
+  while(tooBig() && size > 24 && guard++ < 80){ size *= .94; fw.style.fontSize = size+"px"; }
 }
 window.addEventListener("resize", () => { if(!$("studyDeck").hidden) fitWord(); });
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if(!$("studyDeck").hidden) fitWord(); });
@@ -928,3 +959,6 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if(
   const unlock = () => { if(unlocked) return; unlocked = true; ac(); schedule(); removeEventListener("pointerdown", unlock); removeEventListener("keydown", unlock); };
   addEventListener("pointerdown", unlock); addEventListener("keydown", unlock);
 })();
+
+/* the chosen word list: ?set=bm1 in the link, else the last choice, else Super Minds 1 */
+useSet((new URLSearchParams(location.search).get("set")) || (() => { try{ return localStorage.getItem("ssl-set"); }catch(e){ return null; } })() || "sm1");

@@ -17,7 +17,8 @@ OUT = os.path.join(here, 'audio'); os.makedirs(OUT, exist_ok=True)
 def slug(w): return re.sub(r'[^a-z0-9]+', '_', w.lower()).strip('_')
 
 clips = {}
-for e in json.load(open(os.path.join(here, 'words.json'), encoding='utf8')):
+WORDLISTS = ['words.json', 'words_bm1.json']          # Super Minds 1, Year 1 Bright Minds 2027
+for e in [x for f in WORDLISTS if os.path.exists(os.path.join(here, f)) for x in json.load(open(os.path.join(here, f), encoding='utf8'))]:
     clips['w_' + slug(e['w'])] = f"{e['w']}."
     clips['d_' + slug(e['w'])] = f"{e['w']}. {e['s'].replace('___', e['w'])} {e['w']}."
 # Letter names are generated from the capital letter itself ("P."), the voice's own way of saying a letter name.

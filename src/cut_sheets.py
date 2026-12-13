@@ -27,6 +27,15 @@ SHEETS = {
  11: ("head knee toes skirt sweater trousers desk doll rubber stairs", [5, 5]),
  12: ("kitchen bathroom bedroom", [3]),          # whole rooms, not objects in them
  13: ("toes photo", [2]),                          # five toes only; a photo print, not a camera
+ # Year 1 Bright Minds 2027 (src/words_bm1.json)
+ 14: ("whiteboard window marker chair boat top canteen bus motorbike helmet", [5, 5]),
+ 15: ("bird monkey tiger giraffe cow horse sheep rabbit lion bear", [5, 5]),
+ 16: ("eggs beans lettuce salad juice pineapples grapes corn tomatoes bananas", [5, 5]),
+ 17: ("apples oranges carrots shoulder fingers body eye feet hat dress", [5, 5]),
+ 18: ("blouse seatbelt stop circle square triangle rectangle angry sad happy", [5, 5]),
+ 19: ("scared tired white teddybear tshirt trafficlight crosstheroad lineup sitdown passme", [5, 5]),
+ 20: ("atapark flyakite listentomusic rideabike playfootball playwithfriends hideandseek readabook busyweek picnic", [5, 5]),
+ 21: ("swimming playball surfing seashells makesandcastle takephoto eaticecream", [4, 3]),
 }
 ALIAS = {'home': 'house', 'biceps': 'arm'}
 # PATCH: small touch-ups of the finished 256 px picture: key -> (from (x, y), to (x, y), radius). A round patch is copied over a spoiled spot.
@@ -136,8 +145,12 @@ def patch(pic, src, dst, r):
     return Image.fromarray(a.astype(np.uint8), 'RGBA')
 
 
-out, preview = {}, []
+# ONLY=14,15 re-cuts just those sheets and keeps every other picture already in imgs.json (a full run takes a few minutes)
+ONLY = {int(x) for x in os.environ.get('ONLY', '').split(',') if x.strip()}
+out_path = os.path.join(here, 'imgs.json')
+out, preview = (json.load(open(out_path)) if ONLY and os.path.exists(out_path) else {}), []
 for n, (names, layout) in SHEETS.items():
+    if ONLY and n not in ONLY: continue
     path = os.path.join(here, 'art', f'sheet_{n}.png')
     if not os.path.exists(path): print('missing sheet', n); continue
     keys = names.split(); rgba = cut_background(Image.open(path))
@@ -151,7 +164,8 @@ for n, (names, layout) in SHEETS.items():
         buf = io.BytesIO(); pic.save(buf, 'WEBP', quality=84, method=6)
         out[key] = 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
         preview.append((key, pic))
-for a, b in ALIAS.items(): out[a] = out[b]
+for a, b in ALIAS.items():
+    if b in out: out[a] = b and out[b]
 json.dump(out, open(os.path.join(here, 'imgs.json'), 'w'), separators=(',', ':'))
 print(len(out), 'pictures,', sum(len(v) for v in out.values()) // 1024, 'KB')
 

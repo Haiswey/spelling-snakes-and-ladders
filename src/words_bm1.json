@@ -1,0 +1,1090 @@
+[
+{
+"w": "one",
+"p": "@n1",
+"s": "I have ___ nose.",
+"t": 1,
+"g": "u1"
+},
+{
+"w": "two",
+"p": "@n2",
+"s": "I have ___ eyes.",
+"t": 1,
+"g": "u1"
+},
+{
+"w": "three",
+"p": "@n3",
+"s": "One, two, ___.",
+"t": 2,
+"g": "u1"
+},
+{
+"w": "four",
+"p": "@n4",
+"s": "A dog has ___ legs.",
+"t": 1,
+"g": "u1"
+},
+{
+"w": "five",
+"p": "@n5",
+"s": "I have ___ fingers on one hand.",
+"t": 1,
+"g": "u1"
+},
+{
+"w": "six",
+"p": "@n6",
+"s": "One, two, three, four, five, ___.",
+"t": 1,
+"g": "u1"
+},
+{
+"w": "seven",
+"p": "@n7",
+"s": "I am ___ years old.",
+"t": 2,
+"g": "u1"
+},
+{
+"w": "eight",
+"p": "@n8",
+"s": "A spider has ___ legs.",
+"t": 2,
+"g": "u1"
+},
+{
+"w": "nine",
+"p": "@n9",
+"s": "Eight, ___, ten.",
+"t": 1,
+"g": "u1"
+},
+{
+"w": "ten",
+"p": "@n10",
+"s": "I have ___ fingers.",
+"t": 1,
+"g": "u1"
+},
+{
+"w": "red",
+"p": "#e53935",
+"s": "The apple is ___.",
+"t": 1,
+"g": "u1"
+},
+{
+"w": "blue",
+"p": "#1e88e5",
+"s": "The sky is ___.",
+"t": 1,
+"g": "u1"
+},
+{
+"w": "yellow",
+"p": "#fdd835",
+"s": "The banana is ___.",
+"t": 2,
+"g": "u1"
+},
+{
+"w": "white",
+"p": "@white",
+"s": "The clouds are ___.",
+"t": 2,
+"g": "u1"
+},
+{
+"w": "whiteboard",
+"p": "@whiteboard",
+"s": "The teacher writes on the ___.",
+"t": 3,
+"g": "u2"
+},
+{
+"w": "window",
+"p": "@window",
+"s": "I look out of the ___.",
+"t": 2,
+"g": "u2"
+},
+{
+"w": "marker",
+"p": "@marker",
+"s": "The teacher has a red ___.",
+"t": 2,
+"g": "u2"
+},
+{
+"w": "desk",
+"p": "@desk",
+"s": "I sit at my ___.",
+"t": 1,
+"g": "u2"
+},
+{
+"w": "bag",
+"p": "@bag",
+"s": "My books are in my ___.",
+"t": 1,
+"g": "u2"
+},
+{
+"w": "ruler",
+"p": "@ruler",
+"s": "I measure with a ___.",
+"t": 2,
+"g": "u2"
+},
+{
+"w": "rubber",
+"p": "@rubber",
+"s": "I use a ___ to rub out my mistake.",
+"t": 2,
+"g": "u2"
+},
+{
+"w": "book",
+"p": "@book",
+"s": "I read a ___.",
+"t": 1,
+"g": "u2"
+},
+{
+"w": "pencil",
+"p": "@pencil",
+"s": "I draw with a ___.",
+"t": 2,
+"g": "u2"
+},
+{
+"w": "chair",
+"p": "@chair",
+"s": "I sit on a ___.",
+"t": 2,
+"g": "u2"
+},
+{
+"w": "clean",
+"p": null,
+"s": "I ___ my desk.",
+"t": 2,
+"g": "u2"
+},
+{
+"w": "close",
+"p": null,
+"s": "Please ___ the door.",
+"t": 2,
+"g": "u2"
+},
+{
+"w": "open",
+"p": null,
+"s": "Please ___ your book.",
+"t": 1,
+"g": "u2"
+},
+{
+"w": "please",
+"p": null,
+"s": "May I have a pencil, ___?",
+"t": 2,
+"g": "u2"
+},
+{
+"w": "line up",
+"p": "@lineup",
+"s": "Please ___ at the door.",
+"t": 2,
+"g": "u2",
+"ph": true
+},
+{
+"w": "sit down",
+"p": "@sitdown",
+"s": "Please ___ on your chair.",
+"t": 3,
+"g": "u2",
+"ph": true
+},
+{
+"w": "pass me",
+"p": "@passme",
+"s": "Please ___ the book.",
+"t": 2,
+"g": "u2",
+"ph": true
+},
+{
+"w": "kite",
+"p": "@kite",
+"s": "The ___ is in the sky.",
+"t": 1,
+"g": "u3"
+},
+{
+"w": "train",
+"p": "@train",
+"s": "The ___ goes on the track.",
+"t": 2,
+"g": "u3"
+},
+{
+"w": "boat",
+"p": "@boat",
+"s": "The ___ is on the sea.",
+"t": 1,
+"g": "u3"
+},
+{
+"w": "bike",
+"p": "@bike",
+"s": "I ride my ___.",
+"t": 1,
+"g": "u3"
+},
+{
+"w": "top",
+"p": "@top",
+"s": "I spin my ___.",
+"t": 1,
+"g": "u3"
+},
+{
+"w": "plane",
+"p": "@plane",
+"s": "The ___ flies in the sky.",
+"t": 2,
+"g": "u3"
+},
+{
+"w": "robot",
+"p": "@robot",
+"s": "The ___ can dance.",
+"t": 2,
+"g": "u3"
+},
+{
+"w": "doll",
+"p": "@doll",
+"s": "She plays with a ___.",
+"t": 1,
+"g": "u3"
+},
+{
+"w": "ball",
+"p": "@ball",
+"s": "Kick the ___!",
+"t": 1,
+"g": "u3"
+},
+{
+"w": "new",
+"p": null,
+"s": "I have a ___ bag.",
+"t": 1,
+"g": "u3"
+},
+{
+"w": "old",
+"p": null,
+"s": "My grandpa is ___.",
+"t": 1,
+"g": "u3"
+},
+{
+"w": "big",
+"p": null,
+"s": "The elephant is ___.",
+"t": 1,
+"g": "u3"
+},
+{
+"w": "small",
+"p": null,
+"s": "The mouse is ___.",
+"t": 2,
+"g": "u3"
+},
+{
+"w": "long",
+"p": null,
+"s": "The ruler is ___.",
+"t": 1,
+"g": "u3"
+},
+{
+"w": "short",
+"p": null,
+"s": "My pencil is ___.",
+"t": 2,
+"g": "u3"
+},
+{
+"w": "beautiful",
+"p": null,
+"s": "The flower is ___.",
+"t": 3,
+"g": "u3"
+},
+{
+"w": "ugly",
+"p": null,
+"s": "The monster is ___.",
+"t": 1,
+"g": "u3"
+},
+{
+"w": "teddy bear",
+"p": "@teddybear",
+"s": "I hug my ___.",
+"t": 3,
+"g": "u3",
+"ph": true
+},
+{
+"w": "Monday",
+"p": "@calendar",
+"s": "The first day of the school week is ___.",
+"t": 3,
+"g": "u4"
+},
+{
+"w": "Tuesday",
+"p": "@calendar",
+"s": "___ comes after Monday.",
+"t": 3,
+"g": "u4"
+},
+{
+"w": "Wednesday",
+"p": "@calendar",
+"s": "___ is in the middle of the week.",
+"t": 3,
+"g": "u4"
+},
+{
+"w": "Thursday",
+"p": "@calendar",
+"s": "___ comes before Friday.",
+"t": 3,
+"g": "u4"
+},
+{
+"w": "Friday",
+"p": "@calendar",
+"s": "___ is the last school day.",
+"t": 3,
+"g": "u4"
+},
+{
+"w": "Saturday",
+"p": "@calendar",
+"s": "I play at home on ___.",
+"t": 3,
+"g": "u4"
+},
+{
+"w": "Sunday",
+"p": "@calendar",
+"s": "___ is the last day of the week.",
+"t": 3,
+"g": "u4"
+},
+{
+"w": "at a park",
+"p": "@atapark",
+"s": "I meet my friends ___.",
+"t": 3,
+"g": "u4",
+"ph": true
+},
+{
+"w": "fly a kite",
+"p": "@flyakite",
+"s": "We ___ at the park.",
+"t": 3,
+"g": "u4",
+"ph": true
+},
+{
+"w": "listen to music",
+"p": "@listentomusic",
+"s": "I ___ every day.",
+"t": 3,
+"g": "u4",
+"ph": true
+},
+{
+"w": "ride a bike",
+"p": "@rideabike",
+"s": "I can ___.",
+"t": 3,
+"g": "u4",
+"ph": true
+},
+{
+"w": "play football",
+"p": "@playfootball",
+"s": "We ___ on the field.",
+"t": 3,
+"g": "u4",
+"ph": true
+},
+{
+"w": "play with friends",
+"p": "@playwithfriends",
+"s": "I ___ at school.",
+"t": 3,
+"g": "u4",
+"ph": true
+},
+{
+"w": "play hide-and-seek",
+"p": "@hideandseek",
+"s": "Let's ___!",
+"t": 3,
+"g": "u4",
+"ph": true
+},
+{
+"w": "read a book",
+"p": "@readabook",
+"s": "I ___ before bed.",
+"t": 3,
+"g": "u4",
+"ph": true
+},
+{
+"w": "busy week",
+"p": "@busyweek",
+"s": "I have a ___.",
+"t": 3,
+"g": "u4",
+"ph": true
+},
+{
+"w": "bird",
+"p": "@bird",
+"s": "The ___ can fly.",
+"t": 1,
+"g": "u5"
+},
+{
+"w": "monkey",
+"p": "@monkey",
+"s": "The ___ eats a banana.",
+"t": 2,
+"g": "u5"
+},
+{
+"w": "tiger",
+"p": "@tiger",
+"s": "The ___ is big and strong.",
+"t": 2,
+"g": "u5"
+},
+{
+"w": "elephant",
+"p": "@elephant",
+"s": "The ___ has a long nose.",
+"t": 3,
+"g": "u5"
+},
+{
+"w": "giraffe",
+"p": "@giraffe",
+"s": "The ___ has a long neck.",
+"t": 2,
+"g": "u5"
+},
+{
+"w": "snake",
+"p": "@snake",
+"s": "The ___ has no legs.",
+"t": 2,
+"g": "u5"
+},
+{
+"w": "cow",
+"p": "@cow",
+"s": "The ___ gives us milk.",
+"t": 1,
+"g": "u5"
+},
+{
+"w": "horse",
+"p": "@horse",
+"s": "I ride a ___.",
+"t": 2,
+"g": "u5"
+},
+{
+"w": "sheep",
+"p": "@sheep",
+"s": "The ___ has soft wool.",
+"t": 2,
+"g": "u5"
+},
+{
+"w": "chicken",
+"p": "@chicken",
+"s": "We eat fried ___.",
+"t": 3,
+"g": "u5"
+},
+{
+"w": "duck",
+"p": "@duck",
+"s": "The ___ is on the water.",
+"t": 1,
+"g": "u5"
+},
+{
+"w": "rabbit",
+"p": "@rabbit",
+"s": "The ___ eats a carrot.",
+"t": 2,
+"g": "u5"
+},
+{
+"w": "fish",
+"p": "@fish",
+"s": "A ___ can swim.",
+"t": 1,
+"g": "u5"
+},
+{
+"w": "lion",
+"p": "@lion",
+"s": "The ___ roars loudly.",
+"t": 1,
+"g": "u5"
+},
+{
+"w": "bear",
+"p": "@bear",
+"s": "The ___ likes honey.",
+"t": 1,
+"g": "u5"
+},
+{
+"w": "frog",
+"p": "@frog",
+"s": "The ___ can jump.",
+"t": 1,
+"g": "u5"
+},
+{
+"w": "canteen",
+"p": "@canteen",
+"s": "We eat lunch in the ___.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "cheese",
+"p": "@cheese",
+"s": "The mouse likes ___.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "eggs",
+"p": "@eggs",
+"s": "Mum cooks ___ for breakfast.",
+"t": 1,
+"g": "u6"
+},
+{
+"w": "beans",
+"p": "@beans",
+"s": "I like green ___.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "lettuce",
+"p": "@lettuce",
+"s": "I put ___ in my sandwich.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "salad",
+"p": "@salad",
+"s": "I eat a ___ for lunch.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "juice",
+"p": "@juice",
+"s": "I drink orange ___.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "sandwich",
+"p": "@sandwich",
+"s": "I eat a cheese ___.",
+"t": 3,
+"g": "u6"
+},
+{
+"w": "pizza",
+"p": "@pizza",
+"s": "I like cheese ___.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "bananas",
+"p": "@bananas",
+"s": "Monkeys like ___.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "oranges",
+"p": "@oranges",
+"s": "I peel the ___.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "pineapples",
+"p": "@pineapples",
+"s": "The ___ are sweet and yellow.",
+"t": 3,
+"g": "u6"
+},
+{
+"w": "apples",
+"p": "@apples",
+"s": "I eat red ___.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "grapes",
+"p": "@grapes",
+"s": "I eat sweet ___.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "carrots",
+"p": "@carrots",
+"s": "Rabbits like ___.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "corn",
+"p": "@corn",
+"s": "I eat ___ with butter.",
+"t": 1,
+"g": "u6"
+},
+{
+"w": "tomatoes",
+"p": "@tomatoes",
+"s": "The ___ are red.",
+"t": 3,
+"g": "u6"
+},
+{
+"w": "healthy",
+"p": null,
+"s": "Fruit is ___ food.",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "yummy",
+"p": null,
+"s": "The cake is ___!",
+"t": 2,
+"g": "u6"
+},
+{
+"w": "head",
+"p": "@head",
+"s": "I wear a hat on my ___.",
+"t": 2,
+"g": "u7"
+},
+{
+"w": "shoulder",
+"p": "@shoulder",
+"s": "I carry my bag on my ___.",
+"t": 3,
+"g": "u7"
+},
+{
+"w": "fingers",
+"p": "@fingers",
+"s": "I have ten ___.",
+"t": 2,
+"g": "u7"
+},
+{
+"w": "leg",
+"p": "@leg",
+"s": "I kick the ball with my ___.",
+"t": 1,
+"g": "u7"
+},
+{
+"w": "hand",
+"p": "@hand",
+"s": "I wash my ___.",
+"t": 1,
+"g": "u7"
+},
+{
+"w": "arm",
+"p": "@arm",
+"s": "I wave my ___.",
+"t": 1,
+"g": "u7"
+},
+{
+"w": "body",
+"p": "@body",
+"s": "My ___ is strong.",
+"t": 1,
+"g": "u7"
+},
+{
+"w": "eye",
+"p": "@eye",
+"s": "I see with my ___.",
+"t": 1,
+"g": "u7"
+},
+{
+"w": "knee",
+"p": "@knee",
+"s": "I bend my ___.",
+"t": 2,
+"g": "u7"
+},
+{
+"w": "feet",
+"p": "@feet",
+"s": "I walk with my ___.",
+"t": 1,
+"g": "u7"
+},
+{
+"w": "circle",
+"p": "@circle",
+"s": "The ball is a ___.",
+"t": 2,
+"g": "u7"
+},
+{
+"w": "square",
+"p": "@square",
+"s": "The window is a ___.",
+"t": 2,
+"g": "u7"
+},
+{
+"w": "triangle",
+"p": "@triangle",
+"s": "The roof is a ___.",
+"t": 3,
+"g": "u7"
+},
+{
+"w": "rectangle",
+"p": "@rectangle",
+"s": "The door is a ___.",
+"t": 3,
+"g": "u7"
+},
+{
+"w": "skirt",
+"p": "@skirt",
+"s": "She wears a ___ to school.",
+"t": 2,
+"g": "u8"
+},
+{
+"w": "trousers",
+"p": "@trousers",
+"s": "He wears long ___.",
+"t": 3,
+"g": "u8"
+},
+{
+"w": "shorts",
+"p": "@shorts",
+"s": "I wear ___ when it is hot.",
+"t": 2,
+"g": "u8"
+},
+{
+"w": "dress",
+"p": "@dress",
+"s": "She wears a pink ___.",
+"t": 2,
+"g": "u8"
+},
+{
+"w": "blouse",
+"p": "@blouse",
+"s": "She wears a white ___.",
+"t": 2,
+"g": "u8"
+},
+{
+"w": "shoes",
+"p": "@shoes",
+"s": "I wear ___ on my feet.",
+"t": 2,
+"g": "u8"
+},
+{
+"w": "socks",
+"p": "@socks",
+"s": "I wear ___ in my shoes.",
+"t": 2,
+"g": "u8"
+},
+{
+"w": "hat",
+"p": "@hat",
+"s": "I wear a ___ in the sun.",
+"t": 1,
+"g": "u8"
+},
+{
+"w": "jacket",
+"p": "@jacket",
+"s": "I wear a ___ when it is cold.",
+"t": 2,
+"g": "u8"
+},
+{
+"w": "black",
+"p": "#212121",
+"s": "The cat is ___.",
+"t": 2,
+"g": "u8"
+},
+{
+"w": "pink",
+"p": "#ec407a",
+"s": "The pig is ___.",
+"t": 1,
+"g": "u8"
+},
+{
+"w": "green",
+"p": "#43a047",
+"s": "The frog is ___.",
+"t": 2,
+"g": "u8"
+},
+{
+"w": "orange",
+"p": "@orange",
+"s": "I peel an ___.",
+"t": 2,
+"g": "u8"
+},
+{
+"w": "purple",
+"p": "#8e24aa",
+"s": "The grapes are ___.",
+"t": 2,
+"g": "u8"
+},
+{
+"w": "T-shirt",
+"p": "@tshirt",
+"s": "I wear a blue ___.",
+"t": 2,
+"g": "u8",
+"ph": true
+},
+{
+"w": "bus",
+"p": "@bus",
+"s": "I go to school by ___.",
+"t": 1,
+"g": "u9"
+},
+{
+"w": "car",
+"p": "@car",
+"s": "Dad drives a ___.",
+"t": 1,
+"g": "u9"
+},
+{
+"w": "motorbike",
+"p": "@motorbike",
+"s": "Dad rides a ___.",
+"t": 3,
+"g": "u9"
+},
+{
+"w": "seatbelt",
+"p": "@seatbelt",
+"s": "I wear a ___ in the car.",
+"t": 3,
+"g": "u9"
+},
+{
+"w": "helmet",
+"p": "@helmet",
+"s": "I wear a ___ on my bike.",
+"t": 2,
+"g": "u9"
+},
+{
+"w": "stop",
+"p": "@stop",
+"s": "Red means ___.",
+"t": 1,
+"g": "u9"
+},
+{
+"w": "wait",
+"p": null,
+"s": "Please ___ for me.",
+"t": 1,
+"g": "u9"
+},
+{
+"w": "angry",
+"p": "@angry",
+"s": "The tiger is ___.",
+"t": 2,
+"g": "u9"
+},
+{
+"w": "sad",
+"p": "@sad",
+"s": "He is ___ and he cries.",
+"t": 1,
+"g": "u9"
+},
+{
+"w": "happy",
+"p": "@happy",
+"s": "I am ___ today.",
+"t": 2,
+"g": "u9"
+},
+{
+"w": "scared",
+"p": "@scared",
+"s": "The kitten is ___.",
+"t": 2,
+"g": "u9"
+},
+{
+"w": "tired",
+"p": "@tired",
+"s": "I am ___. I want to sleep.",
+"t": 2,
+"g": "u9"
+},
+{
+"w": "traffic light",
+"p": "@trafficlight",
+"s": "Stop at the red ___.",
+"t": 3,
+"g": "u9",
+"ph": true
+},
+{
+"w": "cross the road",
+"p": "@crosstheroad",
+"s": "Look left and right, then ___.",
+"t": 3,
+"g": "u9",
+"ph": true
+},
+{
+"w": "beach",
+"p": "@beach",
+"s": "We play at the ___.",
+"t": 2,
+"g": "u10"
+},
+{
+"w": "have a picnic",
+"p": "@picnic",
+"s": "We ___ at the beach.",
+"t": 3,
+"g": "u10",
+"ph": true
+},
+{
+"w": "go swimming",
+"p": "@swimming",
+"s": "I ___ in the sea.",
+"t": 3,
+"g": "u10",
+"ph": true
+},
+{
+"w": "play with a ball",
+"p": "@playball",
+"s": "We ___ on the sand.",
+"t": 3,
+"g": "u10",
+"ph": true
+},
+{
+"w": "go surfing",
+"p": "@surfing",
+"s": "He likes to ___.",
+"t": 3,
+"g": "u10",
+"ph": true
+},
+{
+"w": "collect seashells",
+"p": "@seashells",
+"s": "I ___ on the beach.",
+"t": 3,
+"g": "u10",
+"ph": true
+},
+{
+"w": "make a sandcastle",
+"p": "@makesandcastle",
+"s": "We ___ with sand.",
+"t": 3,
+"g": "u10",
+"ph": true
+},
+{
+"w": "take a photo",
+"p": "@takephoto",
+"s": "Let's ___ together.",
+"t": 3,
+"g": "u10",
+"ph": true
+},
+{
+"w": "eat ice cream",
+"p": "@eaticecream",
+"s": "We ___ on a hot day.",
+"t": 3,
+"g": "u10",
+"ph": true
+}
+]
