@@ -28,7 +28,7 @@ NEW = {
  'bird': ('@bird', 'The ___ can fly.'), 'monkey': ('@monkey', 'The ___ eats a banana.'), 'tiger': ('@tiger', 'The ___ is big and strong.'), 'giraffe': ('@giraffe', 'The ___ has a long neck.'),
  'snake': ('@snake', 'The ___ has no legs.'), 'cow': ('@cow', 'The ___ gives us milk.'), 'horse': ('@horse', 'I ride a ___.'), 'sheep': ('@sheep', 'The ___ has soft wool.'),
  'rabbit': ('@rabbit', 'The ___ eats a carrot.'), 'lion': ('@lion', 'The ___ roars loudly.'), 'bear': ('@bear', 'The ___ likes honey.'),
- 'canteen': ('@canteen', 'I buy a snack at the ___.'), 'eggs': ('@eggs', 'Mum cooks ___ for breakfast.'), 'beans': ('@beans', 'I like green ___.'), 'lettuce': ('@lettuce', 'I put ___ in my sandwich.'),
+ 'canteen': ('@canteen2', 'We eat lunch in the ___.'), 'eggs': ('@eggs', 'Mum cooks ___ for breakfast.'), 'beans': ('@beans', 'I like green ___.'), 'lettuce': ('@lettuce', 'I put ___ in my sandwich.'),
  'salad': ('@salad', 'I eat a ___ for lunch.'), 'juice': ('@juice', 'I drink orange ___.'), 'bananas': ('@bananas', 'I eat yellow ___.'), 'oranges': ('@oranges', 'I peel the ___.'),
  'pineapples': ('@pineapples', 'The ___ are sweet and yellow.'), 'apples': ('@apples', 'I eat red ___.'), 'grapes': ('@grapes', 'I eat sweet ___.'), 'carrots': ('@carrots', 'I eat orange ___.'),
  'corn': ('@corn', 'I eat ___ with butter.'), 'tomatoes': ('@tomatoes', 'The ___ are red.'), 'healthy': (None, 'Fruit is ___ food.'), 'yummy': (None, 'The cake is ___!'),

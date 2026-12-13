@@ -581,8 +581,8 @@
 },
 {
 "w": "canteen",
-"p": "@canteen",
-"s": "I buy a snack at the ___.",
+"p": "@canteen2",
+"s": "We eat lunch in the ___.",
 "t": 2,
 "g": "u6"
 },

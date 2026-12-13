@@ -36,6 +36,7 @@ SHEETS = {
  19: ("scared tired white teddybear tshirt trafficlight crosstheroad lineup sitdown passme", [5, 5]),
  20: ("atapark flyakite listentomusic rideabike playfootball playwithfriends hideandseek readabook busyweek picnic", [5, 5]),
  21: ("swimming playball surfing seashells makesandcastle takephoto eaticecream", [4, 3]),
+ 22: ("canteen2 x_c2 x_c3 x_c4 x_c5 x_c6 x_c7 x_c8 x_c9 x_c10", [5, 5]),
 }
 ALIAS = {'home': 'house', 'biceps': 'arm'}
 # PATCH: small touch-ups of the finished 256 px picture: key -> (from (x, y), to (x, y), radius). A round patch is copied over a spoiled spot.
