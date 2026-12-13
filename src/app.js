@@ -6,7 +6,7 @@
    Voice:    Microsoft edge-tts en-GB-SoniaNeural MP3s, embedded
    ========================================================================== */
 const WORDSETS = /*WORDSETS*/{};     // sm1 = Super Minds 1, bm1 = Year 1 Bright Minds 2027
-let SETKEY = "sm1", ALLW = [], WORDS = [];   // ALLW = every card of the chosen list (words and phrases); WORDS = the single words asked in the game
+let SETKEY = "sm1", ALLW = [], WORDS = [], UNIT = "all";   // ALLW = every card of the chosen list (words and phrases); WORDS = the single words asked in the game
 const IMG   = /*IMGS*/{};
 const AUDIO = /*AUDIO*/{};
 const TRIM  = /*TRIM*/{};
@@ -416,14 +416,16 @@ async function cpuTurn(){
   return false;
 }
 
+// the words the game asks: every single word of the list, or one unit (its phrases too, so small units still have enough to ask)
+function gamePool(){ return UNIT==="all" ? WORDS : ALLW.filter(w => w.g===UNIT); }
 function pickWord(sq){
   const tiers = sq<10 ? [1,1,1,2] : sq<22 ? [1,2,2,2,3] : [2,2,3,3];
   for(let i=0;i<8;i++){
     const t = tiers[Math.floor(Math.random()*tiers.length)];
-    const pool = WORDS.filter(x => x.t===t && !S.used.has(x.w));
+    const pool = gamePool().filter(x => x.t===t && !S.used.has(x.w));
     if(pool.length){ const w = pool[Math.floor(Math.random()*pool.length)]; S.used.add(w.w); return w; }
   }
-  const left = WORDS.filter(x => !S.used.has(x.w)), pool = left.length ? left : WORDS;
+  const GP = gamePool(), left = GP.filter(x => !S.used.has(x.w)), pool = left.length ? left : GP;
   const w = pool[Math.floor(Math.random()*pool.length)]; S.used.add(w.w); return w;
 }
 
@@ -438,6 +440,7 @@ function askWord(word, sq){
     const letters = [...word.w];
     Q = { word, sq, letters, target:word.w.toLowerCase(), slots:letters.map(()=>null), locked:letters.map(()=>false),
           tries:0, hints:0, done:false, resolve, tiles:[], tileAt:{}, helper:S.helper, result:null };
+    letters.forEach((c,i) => { if(!/[a-z]/i.test(c)){ Q.slots[i] = c; Q.locked[i] = true; } });      // a phrase: spaces and hyphens are already in place
     renderQuiz(); $("quiz").classList.add("on");
     setTimeout(() => Voice.say("w_"+slug(word.w)), 450);
   });
@@ -470,7 +473,7 @@ function renderQuiz(){
 
   $("bank").innerHTML = ""; $("keys").innerHTML = "";
   if(helper){
-    const pool = [...Q.target], extra = "aeioulnrstmdbpgh".split("").filter(c => !pool.includes(c));
+    const pool = [...Q.target].filter(c => /[a-z]/.test(c)), extra = "aeioulnrstmdbpgh".split("").filter(c => !pool.includes(c));
     for(let i=0;i<3 && extra.length;i++) pool.push(extra.splice(Math.floor(Math.random()*extra.length),1)[0]);
     for(let i=pool.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [pool[i],pool[j]] = [pool[j],pool[i]]; }
     $("bank").style.setProperty("--n", pool.length <= 9 ? pool.length : Math.ceil(pool.length/2));   // tiles per row: one row, or two even rows (never one lonely tile)
@@ -494,11 +497,26 @@ function renderQuiz(){
 }
 
 function drawSlots(popIndex=-1){
-  const box = $("slots"); box.innerHTML = ""; box.style.setProperty("--cnt", Q.slots.length);
+  const box = $("slots"); box.innerHTML = "";
+  // a phrase is laid out in whole words on the fewest lines (at most two where it can): parts are split at spaces and after hyphens
+  const parts = []; let part = [], sp = false;
+  Q.letters.forEach((c,i) => {
+    if(c===" "){ if(part.length) parts.push({ids:part, sp}); part = []; sp = true; return; }
+    part.push(i); if(c==="-"){ parts.push({ids:part, sp}); part = []; sp = false; }
+  }); if(part.length) parts.push({ids:part, sp});
+  const total = Q.letters.length, longest = Math.max(...parts.map(p => p.ids.length));
+  const pack = max => { const out = []; let ln = [], n = 0; parts.forEach(p => { const add = p.ids.length + (ln.length && p.sp ? 1 : 0); if(ln.length && n + add > max){ out.push(ln); ln = []; n = 0; } n += p.ids.length + (ln.length && p.sp ? 1 : 0); ln.push(p); }); if(ln.length) out.push(ln); return out; };
+  let lines = pack(total); for(let m = longest; m <= total; m++){ const l = pack(m); if(l.length <= 2){ lines = l; break; } }
+  const width = l => l.reduce((n,p,k) => n + p.ids.length + (k && p.sp ? 1 : 0), 0);
+  box.style.setProperty("--cnt", Math.max(...lines.map(width)));
+  box.classList.toggle("phrase", lines.length>1);
   const cur = Q.slots.findIndex(s => s==null);
-  Q.slots.forEach((c,i) => {
-    const s = el("div","slot"+(Q.locked[i]?" lock":"")+(i===cur&&!Q.done?" cur":"")+(i===popIndex?" pop":""), c||"");
-    box.appendChild(s);
+  const mk = i => { const c = Q.slots[i];
+    const s = el("div","slot"+(Q.locked[i]?" lock":"")+(i===cur&&!Q.done?" cur":"")+(i===popIndex?" pop":""), c||""); s.dataset.i = i; if(/[a-z]/i.test(Q.letters[i])) s.dataset.l = 1; return s; };
+  const gapAt = i => el("div","sgap");
+  lines.forEach((l,li) => {
+    if(li) box.appendChild(el("div","brk"));
+    l.forEach((p,k) => { if(k && p.sp) box.appendChild(gapAt(0)); p.ids.forEach(i => box.appendChild(mk(i))); });
   });
   $("checkBtn").disabled = Q.done || Q.slots.some(c => c==null);
 }
@@ -539,13 +557,13 @@ function check(){
   if(Q.slots.join("")===Q.target){
     Q.done = true; drawSlots();
     const els = [...document.querySelectorAll("#slots .slot")];
-    els.forEach((s,i) => { s.classList.add("ok"); s.textContent = Q.letters[i]; s.style.animationDelay = (i*70)+"ms"; });
+    els.forEach((s,k) => { s.classList.add("ok"); s.textContent = Q.letters[+s.dataset.i]; s.style.animationDelay = (k*70)+"ms"; });
     $("fb").className = "good"; $("fb").innerHTML = "";
     setTimeout(() => closeQuiz({ok:true, tries:Q.tries, hints:Q.hints}), 900);
     return;
   }
   sfx.bad();
-  [...document.querySelectorAll("#slots .slot")].forEach((s,i) => { if(Q.slots[i]!==Q.target[i]) s.classList.add("bad"); });
+  [...document.querySelectorAll("#slots .slot")].forEach(s => { const i = +s.dataset.i; if(Q.slots[i]!==Q.target[i]) s.classList.add("bad"); });
   const sl = $("slots"); sl.classList.remove("shake"); void sl.offsetWidth; sl.classList.add("shake");
   if(Q.tries<2){
     $("fb").className = "bad"; $("fb").innerHTML = "Oops! Try again "+ico("biceps");
@@ -555,9 +573,9 @@ function check(){
     Q.done = true;
     setTimeout(() => {
       Q.slots = [...Q.target]; drawSlots();
-      [...document.querySelectorAll("#slots .slot")].forEach((s,i) => { s.classList.add("ok"); s.textContent = Q.letters[i]; });
+      [...document.querySelectorAll("#slots .slot")].forEach(s => { s.classList.add("ok"); s.textContent = Q.letters[+s.dataset.i]; });
       $("fb").className = "bad"; $("fb").textContent = `The word is “${Q.word.w}”. Let's remember it!`;
-      const els = [...document.querySelectorAll("#slots .slot")];
+      const els = [...document.querySelectorAll("#slots .slot[data-l]")];
       Voice.spell(Q.word.w, i => els.forEach((s,j) => s.classList.toggle("say", j===i)));
       $("checkBtn").style.display = "none"; $("nextBtn").style.display = "";
       Q.result = {ok:false, tries:Q.tries, hints:Q.hints};
@@ -710,13 +728,30 @@ const BM1_GROUPS = [
   {id:"u10",title:"Unit 10 Love Our Beach",pic:"beach"}
 ];
 const SETS = { sm1:{label:"Super Minds 1", groups:SM1_GROUPS}, bm1:{label:"Bright Minds Year 1", groups:BM1_GROUPS} };
+function useUnit(u){
+  UNIT = u; try{ localStorage.setItem("ssl-unit-"+SETKEY, u); }catch(e){}
+  document.querySelectorAll("#unitChips button").forEach(b => { const on = b.dataset.u === u; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+}
+function buildUnitChips(){
+  const box = $("unitChips"), groups = SETKEY==="bm1" ? SETS.bm1.groups : [];
+  $("unitPick").hidden = !groups.length; box.innerHTML = "";
+  if(!groups.length){ UNIT = "all"; return; }
+  [{id:"all",label:"All units"}, ...groups.map(g => ({id:g.id,label:g.id.slice(1),title:g.title}))].forEach(g => {
+    const b = el("button","setbtn chip",g.label); b.dataset.u = g.id; b.setAttribute("role","radio"); if(g.title) b.title = g.title;
+    if(g.title) b.setAttribute("aria-label", g.title);
+    b.onclick = () => { if(S.busy) return; sfx.tap(); useUnit(g.id); }; box.appendChild(b);
+  });
+  let saved = "all"; try{ saved = localStorage.getItem("ssl-unit-"+SETKEY) || "all"; }catch(e){}
+  useUnit(groups.some(g => g.id===saved) ? saved : "all");
+}
 function useSet(k){
   if(!WORDSETS[k]) k = "sm1";
   SETKEY = k; ALLW = WORDSETS[k]; WORDS = ALLW.filter(w => !w.ph);
+  buildUnitChips();
   try{ localStorage.setItem("ssl-set", k); }catch(e){}
-  document.querySelectorAll(".setbtn").forEach(b => { const on = b.dataset.set === k; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+  document.querySelectorAll(".setbtn[data-set]").forEach(b => { const on = b.dataset.set === k; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
 }
-document.querySelectorAll(".setbtn").forEach(b => b.onclick = () => { if(S.busy) return; sfx.tap(); useSet(b.dataset.set); });
+document.querySelectorAll(".setbtn[data-set]").forEach(b => b.onclick = () => { if(S.busy) return; sfx.tap(); useSet(b.dataset.set); });
 let deck = [], di = 0;
 
 function openStudy(){ buildGroups(); $("studyGroups").hidden = false; $("studyDeck").hidden = true; $("studyTitle").textContent = "Learn the words"; show("study"); }

@@ -164,3 +164,10 @@ The installed `interactive-lesson` skill was updated in place with the lessons f
 - Pictures: sheets 14-21 (`cut_sheets.py`). `ONLY=16,17 py src/cut_sheets.py` re-cuts just those sheets. `MERGE_MAX` lowers the joining distance for a sheet where a detached part (a kite) was glued to the wrong neighbour. A picture that comes out wrong (the "shoulder" looked like a ghost) is dropped (`None`) rather than shipped.
 - Voice: `make_audio.py` reads both word lists; new clips were trimmed with `audio_measure.js` (copied to `src/`).
 - Canva `generate-image` allows about one sheet per 20-25 minutes (`quota_cooldown` in between). Do not fire it in parallel; send one, wait, send the next, and place finished sheets into the design in one batch.
+
+## 15. Play one unit (round 9)
+
+- Bright Minds only: "Play which unit?" chips (All units, 1-10) under the word-list choice, saved per list in localStorage (`ssl-unit-bm1`). Super Minds hides them.
+- "All units" asks the 128 single words. One unit asks that unit's words and its phrases (Unit 10 has one single word and Unit 4 seven, so phrases are needed).
+- Phrases in the quiz: spaces and hyphens are pre-filled; the slots are laid out in whole words on at most two lines (split at spaces and after hyphens), so no word is torn. Slots carry `data-i` (position in the phrase) and `data-l` (a real letter) so checks and the spell-out highlight stay aligned.
+- Pitfall: the word-list buttons and unit chips both use `.setbtn`; the list handler must select `.setbtn[data-set]` or it clears the chips' selected state.
