@@ -721,7 +721,7 @@
 },
 {
 "w": "shoulder",
-"p": "@shoulder",
+"p": null,
 "s": "I carry my bag on my ___.",
 "t": 3,
 "g": "u7"

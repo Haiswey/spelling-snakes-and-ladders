@@ -154,3 +154,13 @@ The installed `interactive-lesson` skill was updated in place with the lessons f
 - **Home page:** the dice now rolls along the ground beside the ladder (three turns, bounces, rolls back) and the snake climbs the ladder instead of floating up and down.
 - The `interactive-lesson` skill was updated with these lessons.
 - **Whole-body snake (round 8):** the hopping sticker looked fake, so the snake is now drawn on a canvas: a long green body with bands, saddle spots, eyes and a flicking tongue slithers in from the ground, bends and glides up the ladder following its measured centre line (found from the ladder picture's pixels), rests at the top and fades. Frames can be frozen with `window.__heroSnake.draw(seconds)` to check them; reduced-motion shows one still frame.
+
+## 14. Second word list: Year 1 Bright Minds 2027 (round 9)
+
+- Source: Drive doc "2027 Spelling List Words" (Units 1-10). `src/make_bm1.py` builds `src/words_bm1.json` (152 cards: 128 single words, 24 phrases). Words already in Super Minds 1 reuse its sentence, picture and voice clips.
+- The home page has a "Which words?" choice (saved in localStorage, or `?set=bm1` in the link). `WORDSETS` holds both lists; `ALLW` = every card (study), `WORDS` = single words only (game). Phrases (`"ph": true`) appear on flashcards only.
+- Phrase cards wrap between words, never inside one (each word is a `.wd` nowrap span). Spelling highlights only the letter `<i>` tags.
+- Study menu rows/columns are set from the tile count and the width (`layoutGroups`), because the two lists have different numbers of groups.
+- Pictures: sheets 14-21 (`cut_sheets.py`). `ONLY=16,17 py src/cut_sheets.py` re-cuts just those sheets. `MERGE_MAX` lowers the joining distance for a sheet where a detached part (a kite) was glued to the wrong neighbour. A picture that comes out wrong (the "shoulder" looked like a ghost) is dropped (`None`) rather than shipped.
+- Voice: `make_audio.py` reads both word lists; new clips were trimmed with `audio_measure.js` (copied to `src/`).
+- Canva `generate-image` allows about one sheet per 20-25 minutes (`quota_cooldown` in between). Do not fire it in parallel; send one, wait, send the next, and place finished sheets into the design in one batch.

@@ -31,7 +31,7 @@ SHEETS = {
  14: ("whiteboard window marker chair boat top canteen bus motorbike helmet", [5, 5]),
  15: ("bird monkey tiger giraffe cow horse sheep rabbit lion bear", [5, 5]),
  16: ("eggs beans lettuce salad juice pineapples grapes corn tomatoes bananas", [5, 5]),
- 17: ("apples oranges carrots shoulder fingers body eye feet hat dress", [5, 5]),
+ 17: ("apples oranges carrots x_shoulder fingers body eye feet hat dress", [5, 5]),
  18: ("blouse seatbelt stop circle square triangle rectangle angry sad happy", [5, 5]),
  19: ("scared tired white teddybear tshirt trafficlight crosstheroad lineup sitdown passme", [5, 5]),
  20: ("atapark flyakite listentomusic rideabike playfootball playwithfriends hideandseek readabook busyweek picnic", [5, 5]),
@@ -57,10 +57,11 @@ def cut_background(img):
     return np.dstack([a.astype(np.uint8), (np.clip(alpha, 0, 1) * 255).astype(np.uint8)])
 
 
-def find_items(rgba, expected):
+MERGE_MAX = {20: 3}      # sheet 20: a wide joining distance glues the kite to the girl with headphones
+def find_items(rgba, expected, top=5):
     """Return (pictures, label image, joining distance) with `expected` pictures. Tries a wide joining distance first and narrows it
     when pictures sit close together (three rooms 30 px apart)."""
-    for merge in range(5, 0, -1):
+    for merge in range(top, 0, -1):
         got = _find(rgba, expected, merge)
         if got: return got[0], got[1], merge
     return None
@@ -154,7 +155,7 @@ for n, (names, layout) in SHEETS.items():
     path = os.path.join(here, 'art', f'sheet_{n}.png')
     if not os.path.exists(path): print('missing sheet', n); continue
     keys = names.split(); rgba = cut_background(Image.open(path))
-    found = find_items(rgba, len(keys))
+    found = find_items(rgba, len(keys), MERGE_MAX.get(n, 5))
     if not found: print('SHEET', n, 'has fewer pictures than expected:', len(keys)); continue
     comps, lab, merge = found
     for key, comp in zip(keys, order(comps, layout)):

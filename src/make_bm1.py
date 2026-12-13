@@ -32,7 +32,7 @@ NEW = {
  'salad': ('@salad', 'I eat a ___ for lunch.'), 'juice': ('@juice', 'I drink orange ___.'), 'bananas': ('@bananas', 'Monkeys like ___.'), 'oranges': ('@oranges', 'I peel the ___.'),
  'pineapples': ('@pineapples', 'The ___ are sweet and yellow.'), 'apples': ('@apples', 'I eat red ___.'), 'grapes': ('@grapes', 'I eat sweet ___.'), 'carrots': ('@carrots', 'Rabbits like ___.'),
  'corn': ('@corn', 'I eat ___ with butter.'), 'tomatoes': ('@tomatoes', 'The ___ are red.'), 'healthy': (None, 'Fruit is ___ food.'), 'yummy': (None, 'The cake is ___!'),
- 'shoulder': ('@shoulder', 'I carry my bag on my ___.'), 'fingers': ('@fingers', 'I have ten ___.'), 'body': ('@body', 'My ___ is strong.'), 'eye': ('@eye', 'I see with my ___.'),
+ 'shoulder': (None, 'I carry my bag on my ___.'), 'fingers': ('@fingers', 'I have ten ___.'), 'body': ('@body', 'My ___ is strong.'), 'eye': ('@eye', 'I see with my ___.'),
  'feet': ('@feet', 'I walk with my ___.'), 'circle': ('@circle', 'The ball is a ___.'), 'square': ('@square', 'The window is a ___.'), 'triangle': ('@triangle', 'The roof is a ___.'),
  'rectangle': ('@rectangle', 'The door is a ___.'),
  'dress': ('@dress', 'She wears a pink ___.'), 'blouse': ('@blouse', 'She wears a white ___.'), 'hat': ('@hat', 'I wear a ___ in the sun.'), 'black': ('#212121', 'The cat is ___.'), 'pink': ('#ec407a', 'The pig is ___.'),
