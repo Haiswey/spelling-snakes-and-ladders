@@ -968,7 +968,7 @@
 {
 "w": "angry",
 "p": "@angry",
-"s": "The tiger is ___.",
+"s": "The boy is ___.",
 "t": 2,
 "g": "u9"
 },
@@ -989,7 +989,7 @@
 {
 "w": "scared",
 "p": "@scared",
-"s": "The kitten is ___.",
+"s": "The boy is ___.",
 "t": 2,
 "g": "u9"
 },

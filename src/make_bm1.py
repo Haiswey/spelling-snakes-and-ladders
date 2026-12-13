@@ -37,8 +37,8 @@ NEW = {
  'rectangle': ('@rectangle', 'The door is a ___.'),
  'dress': ('@dress', 'She wears a pink ___.'), 'blouse': ('@blouse', 'She wears a white ___.'), 'hat': ('@hat', 'I wear a ___ in the sun.'), 'black': ('#212121', 'The cat is ___.'), 'pink': ('#ec407a', 'The pig is ___.'),
  'bus': ('@bus', 'I go to school by ___.'), 'motorbike': ('@motorbike', 'Dad rides a ___.'), 'seatbelt': ('@seatbelt', 'I wear a ___ in the car.'), 'helmet': ('@helmet', 'I wear a ___ on my bike.'),
- 'stop': ('@stop', 'Red means ___.'), 'wait': (None, 'Please ___ for me.'), 'angry': ('@angry', 'The tiger is ___.'), 'sad': ('@sad', 'He is ___ and he cries.'), 'happy': ('@happy', 'I am ___ today.'),
- 'scared': ('@scared', 'The kitten is ___.'), 'tired': ('@tired', 'I am ___. I want to sleep.'),
+ 'stop': ('@stop', 'Red means ___.'), 'wait': (None, 'Please ___ for me.'), 'angry': ('@angry', 'The boy is ___.'), 'sad': ('@sad', 'He is ___ and he cries.'), 'happy': ('@happy', 'I am ___ today.'),
+ 'scared': ('@scared', 'The boy is ___.'), 'tired': ('@tired', 'I am ___. I want to sleep.'),
 }
 # phrases: phrase -> (picture key, sentence with ___ where the phrase goes)
 PHR = {
