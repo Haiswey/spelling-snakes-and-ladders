@@ -17,7 +17,7 @@
 html,body{margin:0;min-height:100%}
 body{
   font-family:var(--ui);font-weight:500;color:var(--ink);font-size:18px;line-height:1.3;
-  background:linear-gradient(180deg,var(--sky-1) 0,var(--sky-2) 38%,var(--sky-3) 70%,#fff7df 100%) fixed;
+  background:radial-gradient(ellipse at 12% 0,#ffe9ef 0,transparent 45%),radial-gradient(ellipse at 95% 100%,#e3f6ea 0,transparent 45%),#fff7e8 fixed;
   -webkit-user-select:none;user-select:none;overflow-x:hidden;
 }
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
@@ -28,12 +28,7 @@ img{-webkit-user-drag:none}
 
 /* ---------- backdrop ---------- */
 .backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.backdrop .hill{position:absolute;left:-5%;width:110%;bottom:-2px}
-.cloud{position:absolute;fill:#fff;opacity:.85;animation:drift linear infinite}
-.cloud.c1{top:7%;width:170px;animation-duration:90s}
-.cloud.c2{top:20%;width:120px;animation-duration:130s;animation-delay:-60s;opacity:.7}
-.cloud.c3{top:5%;width:210px;animation-duration:170s;animation-delay:-100s;opacity:.6}
-@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(110vw)}}
+.backdrop .pat{position:absolute;inset:0;opacity:.8}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -104,7 +99,7 @@ img{-webkit-user-drag:none}
 
 /* ---------- game ---------- */
 .bar{max-width:1120px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:#fff;text-shadow:0 3px 0 rgba(31,42,92,.3)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--ink);text-shadow:0 2px 0 #fff}
 .logo .ico{height:40px;width:40px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
 .bar .right{display:flex;gap:10px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;max-width:1120px;margin:0 auto;align-items:start}
@@ -230,7 +225,7 @@ img{-webkit-user-drag:none}
 /* ---------- end ---------- */
 .final{max-width:620px;margin:0 auto;text-align:center}
 .final .trophy{height:150px;width:150px;filter:drop-shadow(0 12px 10px rgba(31,42,92,.3));animation:wob .8s ease-in-out infinite alternate}
-.final h1{margin:6px 0;font-size:clamp(32px,7vw,48px);color:#fff;text-shadow:0 4px 0 rgba(31,42,92,.35)}
+.final h1{margin:6px 0;font-size:clamp(32px,7vw,48px);color:var(--ink);text-shadow:0 3px 0 #fff}
 .final .stars{font-size:54px;display:flex;justify-content:center;gap:8px;margin:6px 0 14px}
 .final .stars .ico{height:1em;width:1em}
 .scoreline{font-size:22px;font-weight:600}
@@ -308,7 +303,7 @@ img{-webkit-user-drag:none}
 .flag{font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:#eef2fb;color:var(--ink-2)}
 .flag.on{background:var(--bad);color:#fff}
 
-.stitle{font-weight:700;font-size:clamp(18px,4.6vw,26px);color:#fff;text-shadow:0 3px 0 rgba(31,42,92,.3);text-align:center;flex:1;padding:0 8px}
+.stitle{font-weight:700;font-size:clamp(18px,4.6vw,26px);color:var(--ink);text-shadow:0 2px 0 #fff;text-align:center;flex:1;padding:0 8px}
 
 /* ---------- fonts: Azim (Bold for titles and buttons, Medium for words and body text) ----------
    Azim glyphs reach 0.78em above the baseline and 0.24em below it, so with line-height:1 and centring they sit
