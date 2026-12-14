@@ -756,6 +756,7 @@ function useSet(k){
   if(!WORDSETS[k]) k = "sm1";
   SETKEY = k; ALLW = WORDSETS[k]; WORDS = ALLW.filter(w => !w.ph);
   buildUnitChips();
+  $("footNote").textContent = "Turn your sound on. Words come from " + SETS[k].label + ", unit by unit.";
   try{ localStorage.setItem("ssl-set", k); }catch(e){}
   document.querySelectorAll(".setbtn[data-set]").forEach(b => { const on = b.dataset.set === k; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
 }
