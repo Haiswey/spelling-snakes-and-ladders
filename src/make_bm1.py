@@ -60,7 +60,7 @@ for u, (singles, phrases) in UNITS.items():
         if w in seen: continue
         seen.add(w)
         if w in old:
-            e = dict(old[w]); e['g'] = g
+            e = dict(old[w]); e['g'] = g; e.pop('hide', None)
         else:
             p, s = NEW[w]; e = {'w': w, 'p': p, 's': s, 't': tier(w), 'g': g}
         out.append(e)

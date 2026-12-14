@@ -822,5 +822,229 @@
   "s": "___ is the last day of the week.",
   "t": 3,
   "g": "su5"
+ },
+ {
+  "w": "open",
+  "p": null,
+  "s": "Please ___ your book.",
+  "t": 1,
+  "g": "su1"
+ },
+ {
+  "w": "close",
+  "p": null,
+  "s": "Please ___ the door.",
+  "t": 2,
+  "g": "su1"
+ },
+ {
+  "w": "pass",
+  "p": "@passme",
+  "s": "Please ___ me the ball.",
+  "t": 1,
+  "g": "su1"
+ },
+ {
+  "w": "pencil case",
+  "p": "@pencilcase",
+  "s": "I put my pens in my ___.",
+  "t": 3,
+  "g": "su1",
+  "ph": true
+ },
+ {
+  "w": "go-kart",
+  "p": "@gokart",
+  "s": "I drive a ___ fast.",
+  "t": 2,
+  "g": "su2",
+  "ph": true
+ },
+ {
+  "w": "computer game",
+  "p": "@game",
+  "s": "I play a ___.",
+  "t": 3,
+  "g": "su2",
+  "ph": true
+ },
+ {
+  "w": "show",
+  "p": null,
+  "s": "The pet ___ is fun.",
+  "t": 1,
+  "g": "su3"
+ },
+ {
+  "w": "under",
+  "p": null,
+  "s": "The cat is ___ the bed.",
+  "t": 2,
+  "g": "su3"
+ },
+ {
+  "w": "steak",
+  "p": "@steak",
+  "s": "I eat a ___ for dinner.",
+  "t": 2,
+  "g": "su4"
+ },
+ {
+  "w": "peas",
+  "p": "@peas",
+  "s": "I eat green ___.",
+  "t": 1,
+  "g": "su4"
+ },
+ {
+  "w": "fruit",
+  "p": null,
+  "s": "An apple is a ___.",
+  "t": 2,
+  "g": "su4"
+ },
+ {
+  "w": "week",
+  "p": "@calendar",
+  "s": "There are seven days in a ___.",
+  "t": 1,
+  "g": "su5"
+ },
+ {
+  "w": "living room",
+  "p": "@livingroom",
+  "s": "We watch TV in the ___.",
+  "t": 3,
+  "g": "su6",
+  "ph": true
+ },
+ {
+  "w": "dining room",
+  "p": "@diningroom",
+  "s": "We eat dinner in the ___.",
+  "t": 3,
+  "g": "su6",
+  "ph": true
+ },
+ {
+  "w": "hall",
+  "p": "@hall",
+  "s": "I put my coat in the ___.",
+  "t": 1,
+  "g": "su6"
+ },
+ {
+  "w": "cellar",
+  "p": "@cellar",
+  "s": "The old barrels are in the ___.",
+  "t": 2,
+  "g": "su6"
+ },
+ {
+  "w": "room",
+  "p": null,
+  "s": "My ___ is clean.",
+  "t": 1,
+  "g": "su6"
+ },
+ {
+  "w": "T-shirt",
+  "p": "@tshirt",
+  "s": "I wear a yellow ___.",
+  "t": 2,
+  "g": "su7",
+  "ph": true
+ },
+ {
+  "w": "fingers",
+  "p": "@fingers",
+  "s": "I have five ___ on one hand.",
+  "t": 2,
+  "g": "su8"
+ },
+ {
+  "w": "can",
+  "p": null,
+  "s": "I ___ jump high.",
+  "t": 1,
+  "g": "su8"
+ },
+ {
+  "w": "swim",
+  "p": "@swimming",
+  "s": "I can ___ in the sea.",
+  "t": 1,
+  "g": "su8"
+ },
+ {
+  "w": "catch a fish",
+  "p": "@catchfish",
+  "s": "We ___ at the lake.",
+  "t": 3,
+  "g": "su9",
+  "ph": true
+ },
+ {
+  "w": "paint a picture",
+  "p": "@paintpicture",
+  "s": "I ___ with bright colours.",
+  "t": 3,
+  "g": "su9",
+  "ph": true
+ },
+ {
+  "w": "eat ice cream",
+  "p": "@eaticecream",
+  "s": "We ___ on a hot day.",
+  "t": 3,
+  "g": "su9",
+  "ph": true
+ },
+ {
+  "w": "take a photo",
+  "p": "@takephoto",
+  "s": "Let's ___ together.",
+  "t": 3,
+  "g": "su9",
+  "ph": true
+ },
+ {
+  "w": "listen to music",
+  "p": "@listentomusic",
+  "s": "I ___ every day.",
+  "t": 3,
+  "g": "su9",
+  "ph": true
+ },
+ {
+  "w": "look for shells",
+  "p": "@seashells",
+  "s": "We ___ on the beach.",
+  "t": 3,
+  "g": "su9",
+  "ph": true
+ },
+ {
+  "w": "read a book",
+  "p": "@readabook",
+  "s": "I ___ before bed.",
+  "t": 3,
+  "g": "su9",
+  "ph": true
+ },
+ {
+  "w": "make a sandcastle",
+  "p": "@makesandcastle",
+  "s": "We ___ with sand.",
+  "t": 3,
+  "g": "su9",
+  "ph": true
+ },
+ {
+  "w": "sea",
+  "p": null,
+  "s": "The ___ is blue.",
+  "t": 1,
+  "g": "su9"
  }
 ]
