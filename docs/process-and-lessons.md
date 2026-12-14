@@ -175,3 +175,7 @@ The installed `interactive-lesson` skill was updated in place with the lessons f
 ## 16. Picture must match sentence (round 9, teacher feedback)
 
 Rule: a sentence describes only what its picture shows (same people, animals, objects, colours, place, count). Found after publishing: tiger/boy, kitten/boy, pass the book/ball, canteen/food stall, blue/yellow T-shirt, ten/five fingers, plus about 20 sentences naming an animal or object the picture does not show. Fixed by rewording and regenerating the `d_` clips. Check: `py src/check_pairs.py` writes `src/art/preview/pairs_<set>_<n>.jpg`; open every sheet before publishing. The "canteen" picture was regenerated as a school canteen room (sheet 22) and its sentence restored to "We eat lunch in the canteen."
+
+## 17. Super Minds 1 by unit (round 10)
+
+Source for the units: `C:\Users\iyews\Documents\claude\textbook md\Super Minds 1\README.md` (the "Language of each unit" table, from the Teacher's Book). `words.json` field `g` is now the unit (`su0` Friends to `su9`, plus `common` = everyday words not in a unit's vocabulary list). Study menu and the "Play which units?" chips both use these groups for Super Minds (chips: 0-9 and Extra). Judgement calls: mum, dad and friend sit in Friends; school in Unit 1; robot in Unit 8 (the unit story); picture and fish in Unit 9; house in Unit 6; numbers and colours in Friends.

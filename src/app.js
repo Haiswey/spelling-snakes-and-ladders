@@ -715,11 +715,10 @@ $("copyBtn").onclick = async () => {
    STUDY: flashcards so pupils can learn the words before playing
    ========================================================================== */
 const SM1_GROUPS = [
-  {id:"numbers",title:"Numbers",pic:"n5"}, {id:"colours",title:"Colours",pic:"picture"}, {id:"school",title:"School things",pic:"notebook"},
-  {id:"toys",title:"Toys",pic:"kite"}, {id:"animals",title:"Animals",pic:"cat"}, {id:"food",title:"Food",pic:"pizza"},
-  {id:"clothes",title:"Clothes",pic:"jacket"}, {id:"body",title:"My body",pic:"hand"}, {id:"home",title:"Home",pic:"house"},
-  {id:"beach",title:"At the beach",pic:"beach"}, {id:"days",title:"Days of the week",pic:"calendar"}, {id:"people",title:"People",pic:"mum"},
-  {id:"common",title:"Everyday words",pic:"star"}
+  {id:"su0",chip:"0",title:"Friends",pic:"n5"}, {id:"su1",chip:"1",title:"Unit 1 At school",pic:"notebook"}, {id:"su2",chip:"2",title:"Unit 2 Let's play!",pic:"kite"},
+  {id:"su3",chip:"3",title:"Unit 3 Pet show",pic:"cat"}, {id:"su4",chip:"4",title:"Unit 4 Lunchtime",pic:"pizza"}, {id:"su5",chip:"5",title:"Unit 5 Free time",pic:"calendar"},
+  {id:"su6",chip:"6",title:"Unit 6 The old house",pic:"house"}, {id:"su7",chip:"7",title:"Unit 7 Get dressed!",pic:"jacket"}, {id:"su8",chip:"8",title:"Unit 8 The robot",pic:"hand"},
+  {id:"su9",chip:"9",title:"Unit 9 At the beach",pic:"beach"}, {id:"common",chip:"Extra",title:"Everyday words",pic:"star"}
 ];
 const BM1_GROUPS = [
   {id:"u1",title:"Unit 1 Hello, Friends!",pic:"n5"}, {id:"u2",title:"Unit 2 My Happy Classroom",pic:"ruler"}, {id:"u3",title:"Unit 3 Playtime",pic:"robot"},
@@ -738,10 +737,10 @@ function toggleUnit(u){
   showUnits();
 }
 function buildUnitChips(){
-  const box = $("unitChips"), groups = SETKEY==="bm1" ? SETS.bm1.groups : [];
+  const box = $("unitChips"), groups = SETS[SETKEY].groups;
   $("unitPick").hidden = !groups.length; box.innerHTML = "";
   if(!groups.length){ UNITS = []; return; }
-  [{id:"all",label:"All units"}, ...groups.map(g => ({id:g.id,label:g.id.slice(1),title:g.title}))].forEach(g => {
+  [{id:"all",label:"All units"}, ...groups.map(g => ({id:g.id,label:g.chip||g.id.slice(1),title:g.title}))].forEach(g => {
     const b = el("button","setbtn chip",g.label); b.dataset.u = g.id; b.setAttribute("role","checkbox"); if(g.title) b.title = g.title;
     if(g.title) b.setAttribute("aria-label", g.title);
     b.onclick = () => { if(S.busy) return; sfx.tap(); toggleUnit(g.id); }; box.appendChild(b);

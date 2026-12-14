@@ -4,231 +4,231 @@
   "p": "@cat",
   "s": "The ___ drinks milk.",
   "t": 1,
-  "g": "animals"
+  "g": "su3"
  },
  {
   "w": "dog",
   "p": "@dog",
   "s": "The ___ can run fast.",
   "t": 1,
-  "g": "animals"
+  "g": "su3"
  },
  {
   "w": "rat",
   "p": "@rat",
   "s": "The ___ has a long tail.",
   "t": 1,
-  "g": "animals"
+  "g": "su3"
  },
  {
   "w": "pen",
   "p": "@pen",
   "s": "I write with a ___.",
   "t": 1,
-  "g": "school"
+  "g": "su1"
  },
  {
   "w": "bag",
   "p": "@bag",
   "s": "My books are in my ___.",
   "t": 1,
-  "g": "school"
+  "g": "su1"
  },
  {
   "w": "cap",
   "p": "@cap",
   "s": "He wears a ___ on his head.",
   "t": 1,
-  "g": "clothes"
+  "g": "su7"
  },
  {
   "w": "car",
   "p": "@car",
   "s": "Dad drives a ___.",
   "t": 1,
-  "g": "toys"
+  "g": "su2"
  },
  {
   "w": "red",
   "p": "#e53935",
   "s": "The apple is ___.",
   "t": 1,
-  "g": "colours"
+  "g": "su0"
  },
  {
   "w": "blue",
   "p": "#1e88e5",
   "s": "The sky is ___.",
   "t": 1,
-  "g": "colours"
+  "g": "su0"
  },
  {
   "w": "ten",
   "p": "@n10",
   "s": "I have ___ fingers.",
   "t": 1,
-  "g": "numbers"
+  "g": "su0"
  },
  {
   "w": "six",
   "p": "@n6",
   "s": "One, two, three, four, five, ___.",
   "t": 1,
-  "g": "numbers"
+  "g": "su0"
  },
  {
   "w": "one",
   "p": "@n1",
   "s": "I have ___ nose.",
   "t": 1,
-  "g": "numbers"
+  "g": "su0"
  },
  {
   "w": "two",
   "p": "@n2",
   "s": "I have ___ eyes.",
   "t": 1,
-  "g": "numbers"
+  "g": "su0"
  },
  {
   "w": "four",
   "p": "@n4",
   "s": "A dog has ___ legs.",
   "t": 1,
-  "g": "numbers"
+  "g": "su0"
  },
  {
   "w": "five",
   "p": "@n5",
   "s": "I have ___ fingers on one hand.",
   "t": 1,
-  "g": "numbers"
+  "g": "su0"
  },
  {
   "w": "nine",
   "p": "@n9",
   "s": "Eight, ___, ten.",
   "t": 1,
-  "g": "numbers"
+  "g": "su0"
  },
  {
   "w": "leg",
   "p": "@leg",
   "s": "I have a shoe on my ___.",
   "t": 1,
-  "g": "body"
+  "g": "su8"
  },
  {
   "w": "arm",
   "p": "@arm",
   "s": "I have a strong ___.",
   "t": 1,
-  "g": "body"
+  "g": "su8"
  },
  {
   "w": "hand",
   "p": "@hand",
   "s": "I wash my ___.",
   "t": 1,
-  "g": "body"
+  "g": "su8"
  },
  {
   "w": "foot",
   "p": "@foot",
   "s": "My ___ has five toes.",
   "t": 1,
-  "g": "body"
+  "g": "su8"
  },
  {
   "w": "toes",
   "p": "@toes",
   "s": "I have five ___ on one foot.",
   "t": 1,
-  "g": "body"
+  "g": "su8"
  },
  {
   "w": "fish",
   "p": "@fish",
   "s": "A ___ can swim.",
   "t": 1,
-  "g": "animals"
+  "g": "su9"
  },
  {
   "w": "duck",
   "p": "@duck",
   "s": "The ___ is on the water.",
   "t": 1,
-  "g": "animals"
+  "g": "su3"
  },
  {
   "w": "frog",
   "p": "@frog",
   "s": "The ___ can jump.",
   "t": 1,
-  "g": "animals"
+  "g": "su3"
  },
  {
   "w": "book",
   "p": "@book",
   "s": "I read a ___.",
   "t": 1,
-  "g": "school"
+  "g": "su1"
  },
  {
   "w": "ball",
   "p": "@ball",
   "s": "Kick the ___!",
   "t": 1,
-  "g": "toys"
+  "g": "su2"
  },
  {
   "w": "bike",
   "p": "@bike",
   "s": "I ride my ___.",
   "t": 1,
-  "g": "toys"
+  "g": "su2"
  },
  {
   "w": "cake",
   "p": "@cake",
   "s": "I eat a birthday ___.",
   "t": 1,
-  "g": "food"
+  "g": "su4"
  },
  {
   "w": "kite",
   "p": "@kite",
   "s": "The ___ is in the sky.",
   "t": 1,
-  "g": "toys"
+  "g": "su2"
  },
  {
   "w": "desk",
   "p": "@desk",
   "s": "I sit at my ___.",
   "t": 1,
-  "g": "school"
+  "g": "su1"
  },
  {
   "w": "doll",
   "p": "@doll",
   "s": "She plays with a ___.",
   "t": 1,
-  "g": "toys"
+  "g": "su2"
  },
  {
   "w": "mum",
   "p": "@mum",
   "s": "My ___ cooks dinner.",
   "t": 1,
-  "g": "people"
+  "g": "su0"
  },
  {
   "w": "dad",
   "p": "@dad",
   "s": "My ___ drives a car.",
   "t": 1,
-  "g": "people"
+  "g": "su0"
  },
  {
   "w": "and",
@@ -319,259 +319,259 @@
   "p": "#43a047",
   "s": "The frog is ___.",
   "t": 2,
-  "g": "colours"
+  "g": "su0"
  },
  {
   "w": "yellow",
   "p": "#fdd835",
   "s": "The banana is ___.",
   "t": 2,
-  "g": "colours"
+  "g": "su0"
  },
  {
   "w": "purple",
   "p": "#8e24aa",
   "s": "The grapes are ___.",
   "t": 2,
-  "g": "colours"
+  "g": "su0"
  },
  {
   "w": "orange",
   "p": "@orange",
   "s": "I peel an ___.",
   "t": 2,
-  "g": "colours"
+  "g": "su0"
  },
  {
   "w": "three",
   "p": "@n3",
   "s": "One, two, ___.",
   "t": 2,
-  "g": "numbers"
+  "g": "su0"
  },
  {
   "w": "seven",
   "p": "@n7",
   "s": "I am ___ years old.",
   "t": 2,
-  "g": "numbers"
+  "g": "su0"
  },
  {
   "w": "eight",
   "p": "@n8",
   "s": "A spider has ___ legs.",
   "t": 2,
-  "g": "numbers"
+  "g": "su0"
  },
  {
   "w": "pencil",
   "p": "@pencil",
   "s": "I draw with a ___.",
   "t": 2,
-  "g": "school"
+  "g": "su1"
  },
  {
   "w": "ruler",
   "p": "@ruler",
   "s": "I measure with a ___.",
   "t": 2,
-  "g": "school"
+  "g": "su1"
  },
  {
   "w": "rubber",
   "p": "@rubber",
   "s": "I use a ___ to rub out my mistake.",
   "t": 2,
-  "g": "school"
+  "g": "su1"
  },
  {
   "w": "plane",
   "p": "@plane",
   "s": "The ___ flies in the sky.",
   "t": 2,
-  "g": "toys"
+  "g": "su2"
  },
  {
   "w": "train",
   "p": "@train",
   "s": "The ___ goes on the track.",
   "t": 2,
-  "g": "toys"
+  "g": "su2"
  },
  {
   "w": "robot",
   "p": "@robot",
   "s": "The ___ can dance.",
   "t": 2,
-  "g": "toys"
+  "g": "su8"
  },
  {
   "w": "game",
   "p": "@game",
   "s": "I play a computer ___.",
   "t": 2,
-  "g": "toys"
+  "g": "su2"
  },
  {
   "w": "apple",
   "p": "@apple",
   "s": "I eat a red ___.",
   "t": 2,
-  "g": "food"
+  "g": "su4"
  },
  {
   "w": "pizza",
   "p": "@pizza",
   "s": "I like cheese ___.",
   "t": 2,
-  "g": "food"
+  "g": "su4"
  },
  {
   "w": "spider",
   "p": "@spider",
   "s": "The ___ has eight legs.",
   "t": 2,
-  "g": "animals"
+  "g": "su3"
  },
  {
   "w": "lizard",
   "p": "@lizard",
   "s": "The ___ is on the wall.",
   "t": 2,
-  "g": "animals"
+  "g": "su3"
  },
  {
   "w": "banana",
   "p": "@banana",
   "s": "I peel a yellow ___.",
   "t": 2,
-  "g": "food"
+  "g": "su4"
  },
  {
   "w": "cheese",
   "p": "@cheese",
   "s": "The ___ has holes.",
   "t": 2,
-  "g": "food"
+  "g": "su4"
  },
  {
   "w": "carrot",
   "p": "@carrot",
   "s": "I eat an orange ___.",
   "t": 2,
-  "g": "food"
+  "g": "su4"
  },
  {
   "w": "shoes",
   "p": "@shoes",
   "s": "I wear ___ on my feet.",
   "t": 2,
-  "g": "clothes"
+  "g": "su7"
  },
  {
   "w": "socks",
   "p": "@socks",
   "s": "I wear ___ in my shoes.",
   "t": 2,
-  "g": "clothes"
+  "g": "su7"
  },
  {
   "w": "shorts",
   "p": "@shorts",
   "s": "I wear ___ when it is hot.",
   "t": 2,
-  "g": "clothes"
+  "g": "su7"
  },
  {
   "w": "jeans",
   "p": "@jeans",
   "s": "I wear blue ___.",
   "t": 2,
-  "g": "clothes"
+  "g": "su7"
  },
  {
   "w": "skirt",
   "p": "@skirt",
   "s": "She wears a ___ to school.",
   "t": 2,
-  "g": "clothes"
+  "g": "su7"
  },
  {
   "w": "jacket",
   "p": "@jacket",
   "s": "I wear a ___ when it is cold.",
   "t": 2,
-  "g": "clothes"
+  "g": "su7"
  },
  {
   "w": "head",
   "p": "@head",
   "s": "I nod my ___.",
   "t": 2,
-  "g": "body"
+  "g": "su8"
  },
  {
   "w": "knee",
   "p": "@knee",
   "s": "I bend my ___.",
   "t": 2,
-  "g": "body"
+  "g": "su8"
  },
  {
   "w": "beach",
   "p": "@beach",
   "s": "We play at the ___.",
   "t": 2,
-  "g": "beach"
+  "g": "su9"
  },
  {
   "w": "shell",
   "p": "@shell",
   "s": "I find a ___ on the beach.",
   "t": 2,
-  "g": "beach"
+  "g": "su9"
  },
  {
   "w": "photo",
   "p": "@photo",
   "s": "This ___ shows a sunny day.",
   "t": 2,
-  "g": "beach"
+  "g": "su9"
  },
  {
   "w": "music",
   "p": "@music",
   "s": "I listen to ___.",
   "t": 2,
-  "g": "beach"
+  "g": "su9"
  },
  {
   "w": "friend",
   "p": "@friend",
   "s": "My ___ holds my hand.",
   "t": 2,
-  "g": "people"
+  "g": "su0"
  },
  {
   "w": "school",
   "p": "@school",
   "s": "I go to ___ every day.",
   "t": 2,
-  "g": "school"
+  "g": "su1"
  },
  {
   "w": "house",
   "p": "@house",
   "s": "I live in a ___.",
   "t": 2,
-  "g": "home"
+  "g": "su6"
  },
  {
   "w": "stairs",
   "p": "@stairs",
   "s": "I go up the ___.",
   "t": 2,
-  "g": "home"
+  "g": "su6"
  },
  {
   "w": "please",
@@ -655,146 +655,146 @@
   "p": "@elephant",
   "s": "The ___ has a long nose.",
   "t": 3,
-  "g": "animals"
+  "g": "su3"
  },
  {
   "w": "computer",
   "p": "@computer",
   "s": "I play games on the ___.",
   "t": 3,
-  "g": "toys"
+  "g": "su2"
  },
  {
   "w": "notebook",
   "p": "@notebook",
   "s": "I write in my ___.",
   "t": 3,
-  "g": "school"
+  "g": "su1"
  },
  {
   "w": "sandwich",
   "p": "@sandwich",
   "s": "I eat a cheese ___.",
   "t": 3,
-  "g": "food"
+  "g": "su4"
  },
  {
   "w": "sausage",
   "p": "@sausage",
   "s": "I like a hot ___.",
   "t": 3,
-  "g": "food"
+  "g": "su4"
  },
  {
   "w": "chicken",
   "p": "@chicken",
   "s": "We eat fried ___.",
   "t": 3,
-  "g": "food"
+  "g": "su4"
  },
  {
   "w": "kitchen",
   "p": "@kitchen",
   "s": "Mum cooks in the ___.",
   "t": 3,
-  "g": "home"
+  "g": "su6"
  },
  {
   "w": "bathroom",
   "p": "@bathroom",
   "s": "I wash in the ___.",
   "t": 3,
-  "g": "home"
+  "g": "su6"
  },
  {
   "w": "bedroom",
   "p": "@bedroom",
   "s": "I sleep in my ___.",
   "t": 3,
-  "g": "home"
+  "g": "su6"
  },
  {
   "w": "picture",
   "p": "@picture",
   "s": "I paint a ___.",
   "t": 3,
-  "g": "school"
+  "g": "su9"
  },
  {
   "w": "monster",
   "p": "@monster",
   "s": "The ___ is purple.",
   "t": 3,
-  "g": "toys"
+  "g": "su2"
  },
  {
   "w": "sweater",
   "p": "@sweater",
   "s": "I wear a warm ___.",
   "t": 3,
-  "g": "clothes"
+  "g": "su7"
  },
  {
   "w": "trousers",
   "p": "@trousers",
   "s": "He wears long ___.",
   "t": 3,
-  "g": "clothes"
+  "g": "su7"
  },
  {
   "w": "sandcastle",
   "p": "@sandcastle",
   "s": "We make a ___ on the beach.",
   "t": 3,
-  "g": "beach"
+  "g": "su9"
  },
  {
   "w": "Monday",
   "p": "@calendar",
   "s": "The first day of the school week is ___.",
   "t": 3,
-  "g": "days"
+  "g": "su5"
  },
  {
   "w": "Tuesday",
   "p": "@calendar",
   "s": "___ comes after Monday.",
   "t": 3,
-  "g": "days"
+  "g": "su5"
  },
  {
   "w": "Wednesday",
   "p": "@calendar",
   "s": "___ is in the middle of the week.",
   "t": 3,
-  "g": "days"
+  "g": "su5"
  },
  {
   "w": "Thursday",
   "p": "@calendar",
   "s": "___ comes before Friday.",
   "t": 3,
-  "g": "days"
+  "g": "su5"
  },
  {
   "w": "Friday",
   "p": "@calendar",
   "s": "___ is the last school day.",
   "t": 3,
-  "g": "days"
+  "g": "su5"
  },
  {
   "w": "Saturday",
   "p": "@calendar",
   "s": "I play at home on ___.",
   "t": 3,
-  "g": "days"
+  "g": "su5"
  },
  {
   "w": "Sunday",
   "p": "@calendar",
   "s": "___ is the last day of the week.",
   "t": 3,
-  "g": "days"
+  "g": "su5"
  }
 ]
