@@ -6,7 +6,7 @@
    Voice:    Microsoft edge-tts en-GB-SoniaNeural MP3s, embedded
    ========================================================================== */
 const WORDSETS = /*WORDSETS*/{};     // sm1 = Super Minds 1, bm1 = Year 1 Bright Minds 2027
-let SETKEY = "sm1", ALLW = [], WORDS = [], UNIT = "all";   // ALLW = every card of the chosen list (words and phrases); WORDS = the single words asked in the game
+let SETKEY = "sm1", ALLW = [], WORDS = [], UNITS = [];   // ALLW = every card of the chosen list (words and phrases); WORDS = the single words asked in the game
 const IMG   = /*IMGS*/{};
 const AUDIO = /*AUDIO*/{};
 const TRIM  = /*TRIM*/{};
@@ -417,7 +417,7 @@ async function cpuTurn(){
 }
 
 // the words the game asks: every single word of the list, or one unit (its phrases too, so small units still have enough to ask)
-function gamePool(){ return UNIT==="all" ? WORDS : ALLW.filter(w => w.g===UNIT); }
+function gamePool(){ return UNITS.length ? ALLW.filter(w => UNITS.includes(w.g)) : WORDS; }
 function pickWord(sq){
   const tiers = sq<10 ? [1,1,1,2] : sq<22 ? [1,2,2,2,3] : [2,2,3,3];
   for(let i=0;i<8;i++){
@@ -728,21 +728,27 @@ const BM1_GROUPS = [
   {id:"u10",title:"Unit 10 Love Our Beach",pic:"beach"}
 ];
 const SETS = { sm1:{label:"Super Minds 1", groups:SM1_GROUPS}, bm1:{label:"Bright Minds Year 1", groups:BM1_GROUPS} };
-function useUnit(u){
-  UNIT = u; try{ localStorage.setItem("ssl-unit-"+SETKEY, u); }catch(e){}
-  document.querySelectorAll("#unitChips button").forEach(b => { const on = b.dataset.u === u; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+function showUnits(){
+  document.querySelectorAll("#unitChips button").forEach(b => { const on = b.dataset.u==="all" ? !UNITS.length : UNITS.includes(b.dataset.u); b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+  try{ localStorage.setItem("ssl-units-"+SETKEY, UNITS.join(",")); }catch(e){}
+}
+function toggleUnit(u){
+  if(u==="all") UNITS = [];
+  else UNITS = UNITS.includes(u) ? UNITS.filter(x => x!==u) : [...UNITS, u];
+  showUnits();
 }
 function buildUnitChips(){
   const box = $("unitChips"), groups = SETKEY==="bm1" ? SETS.bm1.groups : [];
   $("unitPick").hidden = !groups.length; box.innerHTML = "";
-  if(!groups.length){ UNIT = "all"; return; }
+  if(!groups.length){ UNITS = []; return; }
   [{id:"all",label:"All units"}, ...groups.map(g => ({id:g.id,label:g.id.slice(1),title:g.title}))].forEach(g => {
-    const b = el("button","setbtn chip",g.label); b.dataset.u = g.id; b.setAttribute("role","radio"); if(g.title) b.title = g.title;
+    const b = el("button","setbtn chip",g.label); b.dataset.u = g.id; b.setAttribute("role","checkbox"); if(g.title) b.title = g.title;
     if(g.title) b.setAttribute("aria-label", g.title);
-    b.onclick = () => { if(S.busy) return; sfx.tap(); useUnit(g.id); }; box.appendChild(b);
+    b.onclick = () => { if(S.busy) return; sfx.tap(); toggleUnit(g.id); }; box.appendChild(b);
   });
-  let saved = "all"; try{ saved = localStorage.getItem("ssl-unit-"+SETKEY) || "all"; }catch(e){}
-  useUnit(groups.some(g => g.id===saved) ? saved : "all");
+  let saved = ""; try{ saved = localStorage.getItem("ssl-units-"+SETKEY) || ""; }catch(e){}
+  UNITS = saved.split(",").filter(u => groups.some(g => g.id===u));
+  showUnits();
 }
 function useSet(k){
   if(!WORDSETS[k]) k = "sm1";

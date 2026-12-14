@@ -167,7 +167,7 @@ The installed `interactive-lesson` skill was updated in place with the lessons f
 
 ## 15. Play one unit (round 9)
 
-- Bright Minds only: "Play which unit?" chips (All units, 1-10) under the word-list choice, saved per list in localStorage (`ssl-unit-bm1`). Super Minds hides them.
+- Bright Minds only: "Play which units?" chips (All units, 1-10; tap several to combine units, none = all; saved as `ssl-units-bm1`) under the word-list choice, saved per list in localStorage (`ssl-unit-bm1`). Super Minds hides them.
 - "All units" asks the 128 single words. One unit asks that unit's words and its phrases (Unit 10 has one single word and Unit 4 seven, so phrases are needed).
 - Phrases in the quiz: spaces and hyphens are pre-filled; the slots are laid out in whole words on at most two lines (split at spaces and after hyphens), so no word is torn. Slots carry `data-i` (position in the phrase) and `data-l` (a real letter) so checks and the spell-out highlight stay aligned.
 - Pitfall: the word-list buttons and unit chips both use `.setbtn`; the list handler must select `.setbtn[data-set]` or it clears the chips' selected state.
