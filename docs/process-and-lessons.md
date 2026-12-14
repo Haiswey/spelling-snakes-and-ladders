@@ -185,3 +185,8 @@ Source for the units: `C:\Users\iyews\Documents\claude\textbook md\Super Minds 1
 ## 18. Super Minds: the book's own vocabulary and spelling words (round 10)
 
 Added 30 cards to `words.json` from the Teacher's Book language table: pencil case, go-kart, computer game, steak, peas, living room, dining room, hall, cellar, T-shirt, fingers, and the eight Unit 9 phrases (catch a fish, paint a picture, eat ice cream, take a photo, listen to music, look for shells, read a book, make a sandcastle); plus spelling words from each unit's text: open, close, pass, show, under, fruit, week, room, can, swim, sea. Ten new pictures came from one Canva sheet (sheet 23: pencilcase gokart steak peas livingroom diningroom hall cellar catchfish paintpicture); the rest reuse Bright Minds pictures. Phrases shared with Bright Minds use the same sentence, so the voice clips are shared. Checked with `check_pairs.py` sm1 sheets 5-6. Pools: All units 104 single words, Unit 9 = 16 cards.
+
+## 19. Two small fixes (round 10)
+
+- The study screen's speaker button was empty until clicked: `updateHUD()` only ran after a game started. `paintMute()` now paints it at `openStudy()` too.
+- Typing a capital (shift or caps lock) now shows the capital on screen: `Q.disp[i]` keeps the typed character, and with tiles or hints a slot shows the word's own case (Monday). Checking still ignores case.

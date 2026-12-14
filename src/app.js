@@ -300,10 +300,11 @@ function setTurn(i){
   $("pHuman").classList.toggle("turn", i===0); $("pCpu").classList.toggle("turn", i===1);
   T.forEach((t,k) => t.style.zIndex = k===i ? 6 : 5);
 }
+function paintMute(){ $("muteBtn").innerHTML = $("studyMute").innerHTML = ico(muted ? "muted" : "speaker"); }
 function updateHUD(){
   $("starCount").textContent = S.stars;
   $("helpSwitch").setAttribute("aria-checked", S.helper ? "true" : "false");
-  $("muteBtn").innerHTML = $("studyMute").innerHTML = ico(muted ? "muted" : "speaker");
+  paintMute();
   $("sqNow").textContent = S.pos;
   $("meterFill").style.width = (S.pos/N*100)+"%";
   if(S.opp){ $("oppSq").textContent = "Square "+S.opp.pos; $("meterFill2").style.width = (S.opp.pos/N*100)+"%"; }
@@ -438,7 +439,7 @@ let Q = null;
 function askWord(word, sq){
   return new Promise(resolve => {
     const letters = [...word.w];
-    Q = { word, sq, letters, target:word.w.toLowerCase(), slots:letters.map(()=>null), locked:letters.map(()=>false),
+    Q = { word, sq, letters, target:word.w.toLowerCase(), slots:letters.map(()=>null), disp:{}, locked:letters.map(()=>false),
           tries:0, hints:0, done:false, resolve, tiles:[], tileAt:{}, helper:S.helper, result:null };
     letters.forEach((c,i) => { if(!/[a-z]/i.test(c)){ Q.slots[i] = c; Q.locked[i] = true; } });      // a phrase: spaces and hyphens are already in place
     renderQuiz(); $("quiz").classList.add("on");
@@ -511,7 +512,8 @@ function drawSlots(popIndex=-1){
   box.style.setProperty("--cnt", Math.max(...lines.map(width)));
   box.classList.toggle("phrase", lines.length>1);
   const cur = Q.slots.findIndex(s => s==null);
-  const mk = i => { const c = Q.slots[i];
+  const mk = i => { let c = Q.slots[i];
+    if(c){ const d = Q.disp[i]; c = d && d.toLowerCase()===c ? d : (Q.letters[i].toLowerCase()===c ? Q.letters[i] : c); }   // typed case, else the word's own case (Monday)
     const s = el("div","slot"+(Q.locked[i]?" lock":"")+(i===cur&&!Q.done?" cur":"")+(i===popIndex?" pop":""), c||""); s.dataset.i = i; if(/[a-z]/i.test(Q.letters[i])) s.dataset.l = 1; return s; };
   const gapAt = i => el("div","sgap");
   lines.forEach((l,li) => {
@@ -525,6 +527,7 @@ function typeLetter(c,tile){
   if(Q.done) return;
   const i = Q.slots.findIndex(s => s==null); if(i<0) return;
   sfx.tap(); Q.slots[i] = c.toLowerCase();
+  if(tile) delete Q.disp[i]; else Q.disp[i] = c;                                  // a typed capital (shift or caps lock) stays a capital on screen
   if(tile){ tile.used = true; tile.btn.classList.add("used"); Q.tileAt[i] = tile; }
   drawSlots(i);
 }
@@ -759,7 +762,7 @@ function useSet(k){
 document.querySelectorAll(".setbtn[data-set]").forEach(b => b.onclick = () => { if(S.busy) return; sfx.tap(); useSet(b.dataset.set); });
 let deck = [], di = 0;
 
-function openStudy(){ buildGroups(); $("studyGroups").hidden = false; $("studyDeck").hidden = true; $("studyTitle").textContent = "Learn the words"; show("study"); }
+function openStudy(){ paintMute(); buildGroups(); $("studyGroups").hidden = false; $("studyDeck").hidden = true; $("studyTitle").textContent = "Learn the words"; show("study"); }
 function buildGroups(){
   const box = $("studyGroups"); box.innerHTML = "";
   const tile = (g, count, onClick) => {
