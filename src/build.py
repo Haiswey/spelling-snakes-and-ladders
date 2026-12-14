@@ -12,6 +12,8 @@ def font(file, family, weight):
 
 css = rd('style.css').replace('/*FONTFACE*/', font('Azim-Medium.woff', 'Azim', '300 500') + font('Azim-Bold.woff', 'Azim', '600 800'))
 wordsets = {k: json.load(open(os.path.join(here, f), encoding='utf8')) for k, f in {'sm1': 'words.json', 'bm1': 'words_bm1.json'}.items() if os.path.exists(os.path.join(here, f))}
+# entries marked "hide": true stay in the json (make_bm1.py reuses them) but are not shipped
+wordsets = {k: [e for e in v if not e.get('hide')] for k, v in wordsets.items()}
 audio_path = os.path.join(here, 'audio.json')
 audio = json.load(open(audio_path)) if os.path.exists(audio_path) else {}
 imgs = json.load(open(os.path.join(here, 'imgs.json')))

@@ -178,4 +178,6 @@ Rule: a sentence describes only what its picture shows (same people, animals, ob
 
 ## 17. Super Minds 1 by unit (round 10)
 
+Later: mum, dad, friend and the 23 everyday words were hidden (`"hide": true` in words.json, kept for make_bm1.py; build.py skips them), leaving 88 words in Units 0-9.
+
 Source for the units: `C:\Users\iyews\Documents\claude\textbook md\Super Minds 1\README.md` (the "Language of each unit" table, from the Teacher's Book). `words.json` field `g` is now the unit (`su0` Friends to `su9`, plus `common` = everyday words not in a unit's vocabulary list). Study menu and the "Play which units?" chips both use these groups for Super Minds (chips: 0-9 and Extra). Judgement calls: mum, dad and friend sit in Friends; school in Unit 1; robot in Unit 8 (the unit story); picture and fish in Unit 9; house in Unit 6; numbers and colours in Friends.

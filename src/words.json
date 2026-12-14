@@ -221,98 +221,112 @@
   "p": "@mum",
   "s": "My ___ cooks dinner.",
   "t": 1,
-  "g": "su0"
+  "g": "su0",
+  "hide": true
  },
  {
   "w": "dad",
   "p": "@dad",
   "s": "My ___ drives a car.",
   "t": 1,
-  "g": "su0"
+  "g": "su0",
+  "hide": true
  },
  {
   "w": "and",
   "p": null,
   "s": "Mum ___ Dad are at home.",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "you",
   "p": null,
   "s": "How old are ___?",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "the",
   "p": null,
   "s": "I like ___ red kite.",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "was",
   "p": null,
   "s": "The cat ___ happy.",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "are",
   "p": null,
   "s": "We ___ friends.",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "yes",
   "p": null,
   "s": "Do you like cake? ___, I do.",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "big",
   "p": null,
   "s": "The elephant is ___.",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "look",
   "p": null,
   "s": "___ at the bird!",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "come",
   "p": null,
   "s": "___ and play with me.",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "play",
   "p": null,
   "s": "I ___ with my friends.",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "like",
   "p": null,
   "s": "I ___ ice cream.",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "have",
   "p": null,
   "s": "I ___ a new bag.",
   "t": 1,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "green",
@@ -550,7 +564,8 @@
   "p": "@friend",
   "s": "My ___ holds my hand.",
   "t": 2,
-  "g": "su0"
+  "g": "su0",
+  "hide": true
  },
  {
   "w": "school",
@@ -578,77 +593,88 @@
   "p": null,
   "s": "May I have a pencil, ___?",
   "t": 2,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "went",
   "p": null,
   "s": "We ___ to the beach.",
   "t": 2,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "they",
   "p": null,
   "s": "___ are my friends.",
   "t": 2,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "said",
   "p": null,
   "s": "Mum ___ hello.",
   "t": 2,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "with",
   "p": null,
   "s": "I play ___ my friend.",
   "t": 2,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "this",
   "p": null,
   "s": "___ is my pencil.",
   "t": 2,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "that",
   "p": null,
   "s": "___ is a big bird.",
   "t": 2,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "what",
   "p": null,
   "s": "___ is your name?",
   "t": 2,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "where",
   "p": null,
   "s": "___ is my bag?",
   "t": 2,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "there",
   "p": null,
   "s": "___ is a cat on the bed.",
   "t": 2,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "little",
   "p": null,
   "s": "The kitten is ___.",
   "t": 2,
-  "g": "common"
+  "g": "common",
+  "hide": true
  },
  {
   "w": "elephant",

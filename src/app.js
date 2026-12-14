@@ -718,7 +718,7 @@ const SM1_GROUPS = [
   {id:"su0",chip:"0",title:"Friends",pic:"n5"}, {id:"su1",chip:"1",title:"Unit 1 At school",pic:"notebook"}, {id:"su2",chip:"2",title:"Unit 2 Let's play!",pic:"kite"},
   {id:"su3",chip:"3",title:"Unit 3 Pet show",pic:"cat"}, {id:"su4",chip:"4",title:"Unit 4 Lunchtime",pic:"pizza"}, {id:"su5",chip:"5",title:"Unit 5 Free time",pic:"calendar"},
   {id:"su6",chip:"6",title:"Unit 6 The old house",pic:"house"}, {id:"su7",chip:"7",title:"Unit 7 Get dressed!",pic:"jacket"}, {id:"su8",chip:"8",title:"Unit 8 The robot",pic:"hand"},
-  {id:"su9",chip:"9",title:"Unit 9 At the beach",pic:"beach"}, {id:"common",chip:"Extra",title:"Everyday words",pic:"star"}
+  {id:"su9",chip:"9",title:"Unit 9 At the beach",pic:"beach"}
 ];
 const BM1_GROUPS = [
   {id:"u1",title:"Unit 1 Hello, Friends!",pic:"n5"}, {id:"u2",title:"Unit 2 My Happy Classroom",pic:"ruler"}, {id:"u3",title:"Unit 3 Playtime",pic:"robot"},
